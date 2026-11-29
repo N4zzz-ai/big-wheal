@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Big Wheal">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1f20" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACyElEQVR42u3dQU7DMBBA0dbqHZBAPR1HgB3r7rhCT4eQ4BZsWVQIJR57xn1/T5HwyzhponB8fPk6SLdq/gSCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgmPtPp7fpvzeo/8rW0jG+XoxOZRihJgcJTWMGSEmR8k5MWaEwFGYTjQROGqfXoT6gMMIgWPpq5Kg81M4fOUFx7rFXdbCYUOBw4YChw0FDmNjRKeJv/vz/WHzzz69fhsbthVjY9qNt5OF2bmQ+9cp4YZicvRZyPFLO+yRH5Oj2w30bWuWc0MxOTov4YYRknZDgaP/EkYvtmdIa19H5JEER8YvpoL2oMFjA46oI7v7VBgvA47A1Z3+eDAcqW9z9PqcKWMDjvDDev+XZrNkwDFi4P/+zCobChzjTgU2f/LEsXHw9fmwY7rEtavJUfjyAQ4yUowNOKqeDcCRXUacjyTyGhl7Vi5iFfPMpEbGzpVbeH9pZOw/pjv6SEWtkdFl2bosarYh1MjotWzr7S+NjI6rvsdHQluNjL5rttL8aGR0X+kNP5WTVCNj+h6Rdtg0MoIWbIH9pZERt67Vr3GalxSErtYfn3a+XpJPl+YlFtHH8U0EJTadmS/GH/byln/uL/dwF97k8P0mHMnujMCxoA8y4Li7pzHgSPccFxwr+CADDmegcAgOwSE4BIfgEByCQ6r6Zp89z4JkLtU/GTI5BIfgEByCQ3AIDsEhOASH4JBS4Uh1H0Emh+rgMDzgEByGBxwRPhCBAxE4EFmime8Ek8khOASH4JDgEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4NDkfgC2l/fnR3ZQQgAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACyElEQVR42u3dQU7DMBBA0dbqHZBAPR1HgB3r7rhCT4eQ4BZsWVQIJR57xn1/T5HwyzhponB8fPk6SLdq/gSCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgmPtPp7fpvzeo/8rW0jG+XoxOZRihJgcJTWMGSEmR8k5MWaEwFGYTjQROGqfXoT6gMMIgWPpq5Kg81M4fOUFx7rFXdbCYUOBw4YChw0FDmNjRKeJv/vz/WHzzz69fhsbthVjY9qNt5OF2bmQ+9cp4YZicvRZyPFLO+yRH5Oj2w30bWuWc0MxOTov4YYRknZDgaP/EkYvtmdIa19H5JEER8YvpoL2oMFjA46oI7v7VBgvA47A1Z3+eDAcqW9z9PqcKWMDjvDDev+XZrNkwDFi4P/+zCobChzjTgU2f/LEsXHw9fmwY7rEtavJUfjyAQ4yUowNOKqeDcCRXUacjyTyGhl7Vi5iFfPMpEbGzpVbeH9pZOw/pjv6SEWtkdFl2bosarYh1MjotWzr7S+NjI6rvsdHQluNjL5rttL8aGR0X+kNP5WTVCNj+h6Rdtg0MoIWbIH9pZERt67Vr3GalxSErtYfn3a+XpJPl+YlFtHH8U0EJTadmS/GH/byln/uL/dwF97k8P0mHMnujMCxoA8y4Li7pzHgSPccFxwr+CADDmegcAgOwSE4BIfgEByCQ6r6Zp89z4JkLtU/GTI5BIfgEByCQ3AIDsEhOASH4JBS4Uh1H0Emh+rgMDzgEByGBxwRPhCBAxE4EFmime8Ek8khOASH4JDgEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4NDkfgC2l/fnR3ZQQgAAAABJRU5ErkJggg==">
+<title>Big Wheal Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9fa;--surface:#fff;--s2:#f1f3f4;--line:#e3e6ea;--ink:#202124;--mute:#5f6368;--faint:#9aa0a6;--blue:#1a73e8;--blue-bg:#e8f0fe;--up:#188038;--up-bg:#e6f4ea;--dn:#d93025;--dn-bg:#fce8e6;--amber:#e37400;--on:#fff;--sh:0 1px 2px rgba(60,64,67,.12),0 1px 3px 1px rgba(60,64,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#131314;--surface:#1e1f20;--s2:#282a2c;--line:#3c4043;--ink:#e3e3e3;--mute:#9aa0a6;--faint:#6f7378;--blue:#8ab4f8;--blue-bg:#1f2a3d;--up:#6dd58c;--up-bg:#173823;--dn:#f28b82;--dn-bg:#3c1f1d;--amber:#fdd663;--on:#0b1d12;--sh:0 1px 3px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.num{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+/* app bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--blue);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px 5px;border-radius:2px;border-bottom:3px solid #fff;border-left:3px solid #fff;transform:skewX(-12deg)}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:baseline}
+.chip:hover{background:var(--s2)}
+.chip.on{background:var(--blue-bg);border-color:transparent;color:var(--blue);font-weight:600}
+.chip small{font-size:11.5px}
+.live{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);white-space:nowrap;cursor:default}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.dot.on{background:var(--up);box-shadow:0 0 0 3px var(--up-bg)}
+.bar{padding-top:env(safe-area-inset-top)}
+td.num,td.r,.n{white-space:nowrap}
+@media(max-width:640px){
+  .bar-in{flex-wrap:wrap;gap:8px 12px;padding:8px 14px}
+  .chips{order:3;flex-basis:100%;margin:0 -14px;padding:0 14px}
+  .live{margin-left:auto}
+  body main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+  input,select{font-size:16px!important}
+  .jadd input{width:96px}
+}
+/* layout */
+main{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--sh);padding:20px}
+.label{font-size:12px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;padding:0;overflow:hidden}
+.hero > div{padding:22px 24px}
+.hero > div + div{border-left:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero > div + div{border-left:0;border-top:1px solid var(--line)}}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 22px;font-weight:700;font-size:28px;letter-spacing:.01em;margin:10px 0 8px;background:var(--s2);color:var(--mute)}
+.pill.u{background:var(--up-bg);color:var(--up)}.pill.d{background:var(--dn-bg);color:var(--dn)}
+.pill svg{width:26px;height:26px}
+.why{color:var(--mute);font-size:13.5px;min-height:20px}
+.record{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.record b{color:var(--ink);font-weight:600}
+.big{font-size:34px;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:6px 0 2px}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px}
+.kv span:first-child{color:var(--mute)}
+.split{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:12px 0 8px;background:var(--dn-bg)}
+.split i{background:var(--up);transition:width .4s}
+.split b{background:var(--dn);flex:1}
+.ud{display:flex;justify-content:space-between;align-items:baseline}
+.ud .n{font-size:30px;font-weight:600}
+.ud small{color:var(--mute);font-size:12px;display:block}
+.timer{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+.timer .track{flex:1;height:4px;background:var(--s2);border-radius:2px;overflow:hidden}.timer .track i{display:block;height:100%;background:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:900px){.row2{grid-template-columns:1fr}}
+.tug{display:flex;height:28px;border-radius:999px;overflow:hidden;margin:14px 0 8px;font-size:12px;font-weight:600;color:var(--on)}
+.tug .b{background:var(--up);display:flex;align-items:center;padding-left:12px;transition:width .4s;min-width:0;white-space:nowrap;overflow:hidden}
+.tug .s{white-space:nowrap;overflow:hidden}
+.tug .s{background:var(--dn);flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.stat{background:var(--s2);border-radius:12px;padding:10px 12px}
+.stat .v{font-size:20px;font-weight:600;margin-top:2px}
+.stat small{color:var(--mute);font-size:12px}
+.stats4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:600px){.stats4{grid-template-columns:repeat(2,1fr)}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head h3{margin:0;font-size:16px;font-weight:600}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--s2);color:var(--mute)}
+.tag.u{background:var(--up-bg);color:var(--up)}.tag.d{background:var(--dn-bg);color:var(--dn)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--blue);border-radius:999px;padding:7px 16px;font:inherit;font-weight:500;font-size:13.5px;cursor:pointer}
+.btn:hover{background:var(--blue-bg)}
+.btn.fill{background:var(--blue);color:var(--on);border-color:transparent}
+.btn.fill:hover{filter:brightness(1.07)}
+select{max-width:220px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
+#chart{width:100%;height:520px;display:block;margin-top:12px;cursor:crosshair;background:#0a0b0d;border-radius:12px}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);box-shadow:0 2px 6px rgba(60,64,67,.25);border-radius:10px;padding:8px 10px;font:12px "Roboto Mono",monospace;display:none;z-index:9}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px -4px 14px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:500;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.pane{display:none}.pane.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+.scroll{max-height:340px;overflow:auto}
+.bk td{position:relative;border-bottom:0;padding:4px 8px}
+.bk i{position:absolute;top:3px;bottom:3px;right:0;border-radius:4px;opacity:.16}
+.empty{color:var(--mute);padding:18px 4px;text-align:center}
+.setgrid{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;max-width:620px}
+.setgrid p{grid-column:1/-1;margin:0;color:var(--mute);font-size:13px}
+.switch{position:relative;width:40px;height:22px;border-radius:999px;background:var(--line);border:0;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch.on{background:var(--blue)}.switch.on::after{left:21px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#202124;color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;display:none;z-index:10;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+footer{color:var(--faint);font-size:12px;margin:22px 4px 10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="logo"><i></i>Big Wheal Flow</div>
+  <div class="chips" id="chips"></div>
+  <div class="live" id="live" title=""><span class="dot" id="liveDot"></span><span id="liveTxt">Connecting…</span></div>
+</div></div>
+
+<main>
+  <section class="card hero">
+    <div>
+      <div class="label">Signal</div>
+      <div class="pill" id="sigPill"><span id="sigLab">WAIT</span></div>
+      <div class="why" id="sigWhy">Getting ready…</div>
+      <div class="record" id="sigBack"></div>
+    </div>
+    <div>
+      <div class="label" id="pxLabel">BTC price</div>
+      <div class="big num" id="px">–</div>
+      <div class="kv"><span>Price to beat</span><span class="num" id="ptb">–</span></div>
+      <div class="kv"><span>Gap</span><span class="num" id="gap">–</span></div>
+      <div class="timer"><span id="clock" class="num">--:--</span><span class="track"><i id="prog" style="width:0"></i></span><span id="winLbl"></span></div>
+    </div>
+    <div>
+      <div class="label">Polymarket · 15 minutes <a id="mkLink" href="https://polymarket.com/crypto/15M" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px">open</a></div>
+      <div class="ud" style="margin-top:8px"><div><span class="n up num" id="upP">–</span><small id="upBA">Up</small></div><div style="text-align:right"><span class="n dn num" id="dnP">–</span><small id="dnBA">Down</small></div></div>
+      <div class="split"><i id="splitI" style="width:50%"></i><b></b></div>
+      <div class="kv"><span>Model chance of Up</span><span class="num" id="sgP">–</span></div>
+      <div class="kv"><span>Gap ÷ typical move</span><span class="num" id="sgZ">–</span></div>
+    </div>
+  </section>
+
+  <div class="row2">
+    <section class="card">
+      <div class="head"><h3>Who's trading faster</h3><span class="tag" id="callTag">WAIT</span></div>
+      <div class="tug"><div class="b" id="tugB" style="width:50%">Buyers</div><div class="s" id="tugS">Sellers</div></div>
+      <div class="mute" style="font-size:12.5px" id="callWhy">Last 60 seconds across 5 exchanges.</div>
+      <div class="stats">
+        <div class="stat"><small>Buying pace vs usual</small><div class="v up num" id="paceB">–</div><small id="paceBn"></small></div>
+        <div class="stat"><small>Selling pace vs usual</small><div class="v dn num" id="paceS">–</div><small id="paceSn"></small></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="head"><h3>Look back</h3><div style="display:flex;gap:8px;align-items:center"><select id="cLook"></select><button class="btn fill" id="btRun">Run</button></div></div>
+      <div class="mute" style="font-size:12.5px;margin-top:6px" id="btProg">Replay the signal on past windows with Polymarket's real results.</div>
+      <div class="stats stats4" id="btSum">
+        <div class="stat"><small>Windows</small><div class="v num">–</div></div>
+        <div class="stat"><small>Said BUY</small><div class="v num">–</div></div>
+        <div class="stat"><small>Won</small><div class="v num">–</div></div>
+        <div class="stat"><small>Net per $1</small><div class="v num">–</div></div>
+      </div>
+      <div class="mute" style="font-size:12.5px;margin-top:10px" id="btNote"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <div class="head"><h3>Price and order flow</h3><span class="mute" style="font-size:12.5px">1-minute candles · trend line turns green rising, red falling · volume: bought on top, sold below · gold line is the price to beat</span></div>
+    <canvas id="chart"></canvas>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="tabs" id="tabs">
+      <button data-p="pBook" class="on">Order book</button><button data-p="pFills">Big trades</button><button data-p="pSig">Signal history</button><button data-p="pBt">Look-back details</button><button data-p="pCalls">Flow calls</button><button data-p="pSet">Settings</button>
+    </div>
+    <div class="pane on" id="pBook"><table class="bk"><tbody id="book"></tbody></table><div class="mute" style="font-size:12.5px;margin-top:8px" id="bookImb">From OKX, top 5 levels.</div></div>
+    <div class="pane" id="pFills"><div class="scroll"><table><thead><tr><th>Time</th><th>Side</th><th>Size</th><th>Exchange</th><th class="r">Price</th></tr></thead><tbody id="fills"></tbody></table></div></div>
+    <div class="pane" id="pSig"><div class="scroll"><table><thead><tr><th>Window</th><th>Signal</th><th>Paid</th><th>Result</th><th class="r">P&amp;L per $1</th></tr></thead><tbody id="sigHist"></tbody></table></div></div>
+    <div class="pane" id="pBt"><div class="scroll"><table><thead><tr><th>Window</th><th>Gap</th><th>Model</th><th>Market</th><th>Signal</th><th>Result</th><th class="r">P&amp;L</th></tr></thead><tbody id="btRows"><tr><td colspan="7" class="empty">Run the look-back to see each window.</td></tr></tbody></table></div><div class="mute" style="font-size:12px;margin-top:10px" id="btHow"></div></div>
+    <div class="pane" id="pCalls"><div class="mute" style="font-size:12.5px;margin-bottom:6px" id="recSum">Each "who's trading faster" call is checked 60 seconds later.</div><div class="scroll"><table><thead><tr><th>Time</th><th>Call</th><th>Price</th><th>60s later</th><th class="r">Result</th></tr></thead><tbody id="rec"></tbody></table></div></div>
+    <div class="pane" id="pSet"><div class="setgrid">
+      <span>Start signals at minute</span><select id="cStart"></select>
+      <span>Minimum edge after fees</span><select id="cEdge"></select>
+      <span>Weight on order flow</span><select id="cGam"></select>
+      <span>Alerts (sound + notification)</span><button class="switch" id="alertBtn" aria-label="Alerts"></button>
+      <p>The signal turns the gap to the price to beat into a probability, using how much the coin usually moves per minute and how many minutes are left, nudged by which side is trading faster. It says BUY only when that probability beats Polymarket's price by your minimum edge after the fee; otherwise WAIT. Alerts fire when buyers or sellers clearly take over, at most every 2 minutes.</p>
+    </div></div>
+  </section>
+
+  <footer>Order flow counts real filled trades on Coinbase, Kraken, Bybit, OKX and Binance.US, tagged by the side that crossed the spread. Market prices, the price to beat and results come from Polymarket. The signal is a mechanical rule; check its look-back and live record before relying on it. Nothing here is financial advice.</footer>
+</main>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SYMS = ['BTC','ETH','SOL','XRP','DOGE','LINK'];
+const BIG = {BTC:25000, ETH:10000, SOL:5000, XRP:5000, DOGE:3000, LINK:2000};
+const POLY = {BTC:'btc', ETH:'eth', SOL:'sol', XRP:'xrp', DOGE:'doge'};
+const VENUES = {coinbase:'Coinbase', kraken:'Kraken', bybit:'Bybit', okx:'OKX', binanceus:'Binance.US'};
+const $ = id => document.getElementById(id);
+const fmt = (v, d) => v==null||isNaN(v) ? '–' : v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dp = p => p>=1000?2 : p>=10?3 : p>=1?4 : 5;
+const money = (v, ref) => v==null ? '–' : '$'+fmt(v, dp(ref ?? v));
+const usd = v => v>=1e6 ? '$'+(v/1e6).toFixed(2)+'M' : v>=1e3 ? '$'+(v/1e3).toFixed(1)+'K' : '$'+Math.round(v);
+const etT = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const etS = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const minute = t => Math.floor(t/60000)*60000;
+const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+let SYM = (new URLSearchParams(location.search).get('s') || 'BTC').toUpperCase(); if(!SYMS.includes(SYM)) SYM = 'BTC';
+
+/* ================= order flow ================= */
+let S;
+function resetState(){
+  S = {gen:(S?.gen||0)+1, trades:[], candles:new Map(), last:null, lastSrc:null, lastSrcT:0, venues:{}, book:null, fills:[], call:'WAIT', callSince:Date.now(), rec:store.get('bwflow_rec_'+SYM, []), lastAlert:{BUYERS:0,SELLERS:0}, sockets:[], openedM:minute(Date.now())};
+}
+function candle(m){ let c = S.candles.get(m); if(!c){ c = {m, o:null,h:-Infinity,l:Infinity,c:null, bv:0, sv:0, bn:0, sn:0, live:true}; S.candles.set(m,c); } return c; }
+const PRICE_SRC = ['coinbase','kraken','okx','bybit','binanceus'];
+function onTrade(venue, t, p, q, side){
+  const v = p*q, isB = side==='b';
+  S.trades.push({t, usd:v, b:isB});
+  const c = candle(minute(t));
+  if(isB){ c.bv += v; c.bn++; } else { c.sv += v; c.sn++; }
+  if(S.lastSrc==null || PRICE_SRC.indexOf(venue) <= PRICE_SRC.indexOf(S.lastSrc) || Date.now()-S.lastSrcT > 5000){
+    S.last = p; S.lastSrc = venue; S.lastSrcT = Date.now();
+    if(c.o==null) c.o = p; c.h = Math.max(c.h,p); c.l = Math.min(c.l,p); c.c = p;
+  }
+  if(v >= BIG[SYM]){ S.fills.unshift({t, venue, b:isB, usd:v, p}); if(S.fills.length>40) S.fills.length = 40; S.fillsDirty = true; }
+  S.venues[venue] = Date.now();
+}
+function openWS(url, onopen, onmsg, ping){
+  const gen = S.gen; let pt;
+  const connect = () => {
+    if(gen !== S.gen) return;
+    const ws = new WebSocket(url); S.sockets.push(ws);
+    ws.onopen = () => { onopen(ws); if(ping) pt = setInterval(()=>{ try{ ws.send(ping); }catch(e){} }, 20000); };
+    ws.onmessage = e => { if(gen===S.gen) try{ onmsg(e.data); }catch(x){} };
+    ws.onclose = () => { clearInterval(pt); if(gen===S.gen) setTimeout(connect, 3000); };
+  };
+  connect();
+}
+function startFeeds(){
+  const s = SYM, lo = s.toLowerCase();
+  openWS('wss://ws-feed.exchange.coinbase.com', ws=>ws.send(JSON.stringify({type:'subscribe',product_ids:[s+'-USD'],channels:['matches']})), d=>{
+    const m = JSON.parse(d); if(m.type!=='match') return;
+    onTrade('coinbase', Date.parse(m.time), +m.price, +m.size, m.side==='buy' ? 's' : 'b');   // Coinbase reports the maker's side
+  });
+  openWS('wss://ws.kraken.com/v2', ws=>ws.send(JSON.stringify({method:'subscribe',params:{channel:'trade',symbol:[s+'/USD']}})), d=>{
+    const m = JSON.parse(d); if(m.channel!=='trade' || m.type!=='update') return;
+    for(const x of m.data) onTrade('kraken', Date.parse(x.timestamp), +x.price, +x.qty, x.side==='buy'?'b':'s');
+  });
+  openWS('wss://stream.bybit.com/v5/public/linear', ws=>ws.send(JSON.stringify({op:'subscribe',args:['publicTrade.'+s+'USDT']})), d=>{
+    const m = JSON.parse(d); if(!m.topic || !m.data) return;
+    for(const x of m.data) onTrade('bybit', +x.T, +x.p, +x.v, x.S==='Buy'?'b':'s');
+  }, JSON.stringify({op:'ping'}));
+  openWS('wss://ws.okx.com:8443/ws/v5/public', ws=>ws.send(JSON.stringify({op:'subscribe',args:[{channel:'trades',instId:s+'-USDT'},{channel:'books5',instId:s+'-USDT'}]})), d=>{
+    if(d==='pong') return;
+    const m = JSON.parse(d); if(!m.data || !m.arg) return;
+    if(m.arg.channel==='trades') for(const x of m.data) onTrade('okx', +x.ts, +x.px, +x.sz, x.side==='buy'?'b':'s');
+    else if(m.arg.channel==='books5'){ const b = m.data[0]; S.book = {asks:b.asks.map(a=>[+a[0],+a[1]]), bids:b.bids.map(a=>[+a[0],+a[1]])}; S.bookDirty = true; }
+  }, 'ping');
+  openWS(`wss://stream.binance.us:9443/ws/${lo}usdt@aggTrade`, ()=>{}, d=>{
+    const m = JSON.parse(d); if(m.e!=='aggTrade') return;
+    onTrade('binanceus', +m.T, +m.p, +m.q, m.m ? 's' : 'b');   // m = buyer was maker, so the taker sold
+  });
+}
+async function seedHistory(){
+  const gen = S.gen, s = SYM;
+  try{
+    const [cb, bu] = await Promise.all([
+      fetch(`https://api.exchange.coinbase.com/products/${s}-USD/candles?granularity=60`).then(r=>r.json()),
+      fetch(`https://api.binance.us/api/v3/klines?symbol=${s}USDT&interval=1m&limit=90`).then(r=>r.ok?r.json():[]).catch(()=>[])
+    ]);
+    if(gen!==S.gen || !Array.isArray(cb)) return;
+    const ratio = new Map(bu.map(k=>[+k[0], +k[5]>0 ? +k[9]/+k[5] : null]));
+    const nowM = minute(Date.now());
+    for(const k of cb.slice(0,90)){
+      const m = k[0]*1000; if(m >= nowM || S.candles.has(m)) continue;
+      const vol = k[5]*k[4], r = ratio.get(m) ?? 0.5;
+      S.candles.set(m, {m, o:+k[3], h:+k[2], l:+k[1], c:+k[4], bv:vol*r, sv:vol*(1-r), bn:0, sn:0, live:false});
+    }
+    if(S.last==null && cb[0]) S.last = +cb[0][4];
+  }catch(e){}
+}
+
+/* coin chips */
+let strip = null;
+async function refreshStrip(){
+  strip = await Promise.all(SYMS.map(s => fetch(`https://api.exchange.coinbase.com/products/${s}-USD/stats`).then(r=>r.json()).then(j=>({s, last:+j.last, open:+j.open})).catch(()=>({s}))));
+  drawChips();
+}
+function drawChips(){
+  const rows = strip || SYMS.map(s=>({s}));
+  $('chips').innerHTML = rows.map(r=>{
+    const last = r.s===SYM && S.last ? S.last : r.last, ch = r.open && last ? (last/r.open-1)*100 : null;
+    return `<button class="chip ${r.s===SYM?'on':''}" data-s="${r.s}">${r.s} <span class="num">${last?'$'+fmt(last,dp(last)):''}</span> <small class="${ch>=0?'up':'dn'}">${ch==null?'':(ch>=0?'+':'')+ch.toFixed(2)+'%'}</small></button>`;
+  }).join('');
+}
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if(b && b.dataset.s!==SYM) switchSym(b.dataset.s); };
+
+/* who's trading faster */
+function flowStats(){
+  const now = Date.now(), cut = now-60000;
+  while(S.trades.length && S.trades[0].t < now-300000) S.trades.shift();
+  let B=0, Sv=0, nb=0, ns=0;
+  for(let i=S.trades.length-1;i>=0;i--){ const x = S.trades[i]; if(x.t < cut) break; if(x.b){B+=x.usd;nb++;} else {Sv+=x.usd;ns++;} }
+  const cur = minute(now);
+  const live = [...S.candles.values()].filter(c=>c.live && c.m < cur && c.m >= S.openedM+60000).sort((a,b)=>b.m-a.m).slice(0,20);
+  const avgB = live.length ? live.reduce((a,c)=>a+c.bv,0)/live.length : null, avgS = live.length ? live.reduce((a,c)=>a+c.sv,0)/live.length : null;
+  return {B, S:Sv, nb, ns, avgB, avgS, warm:live.length, imb:(B+Sv)>0 ? (B-Sv)/(B+Sv) : 0};
+}
+function flowCall(st){
+  if(st.B+st.S <= 0) return {call:'WAIT', why:'No trades yet.'};
+  const thr = st.warm>=5 ? 0.2 : 0.3;
+  const fastB = st.avgB ? st.B >= st.avgB : true, fastS = st.avgS ? st.S >= st.avgS : true;
+  if(st.imb >= thr && fastB) return {call:'BUYERS', why:`Buyers are ${Math.round(st.imb*100)} points ahead.`};
+  if(st.imb <= -thr && fastS) return {call:'SELLERS', why:`Sellers are ${Math.round(-st.imb*100)} points ahead.`};
+  return {call:'WAIT', why: Math.abs(st.imb) >= thr ? 'One side is ahead, but trading is slow.' : 'Neither side is clearly ahead.'};
+}
+function tickFlow(){
+  const st = flowStats(), d = flowCall(st), now = Date.now();
+  if(d.call !== S.call){
+    S.call = d.call; S.callSince = now;
+    if(d.call !== 'WAIT' && S.last){
+      const l = S.rec[0];
+      if(!l || now - l.t > 30000 || l.call !== d.call) S.rec.unshift({t:now, call:d.call, p:S.last, p2:null, res:null});
+      if(S.rec.length > 60) S.rec.length = 60;
+      maybeAlert(d.call, st);
+    }
+  }
+  for(const r of S.rec) if(r.res==null && now - r.t >= 60000 && S.last){ r.p2 = S.last; r.res = r.p2===r.p ? 'flat' : ((r.p2>r.p) === (r.call==='BUYERS')) ? 'right' : 'wrong'; }
+  store.set('bwflow_rec_'+SYM, S.rec);
+  const tag = $('callTag'); tag.textContent = d.call==='BUYERS' ? 'Buyers ahead' : d.call==='SELLERS' ? 'Sellers ahead' : 'Balanced'; tag.className = 'tag' + (d.call==='BUYERS'?' u':d.call==='SELLERS'?' d':'');
+  const share = st.B+st.S>0 ? st.B/(st.B+st.S) : 0.5;
+  $('tugB').style.width = Math.max(8, Math.min(92, share*100)).toFixed(1)+'%';
+  $('tugB').textContent = `${Math.round(share*100)}% · ${usd(st.B)}`; $('tugS').textContent = `${usd(st.S)} · ${Math.round((1-share)*100)}%`;
+  $('callWhy').textContent = `${d.why} Last 60 seconds: ${st.nb} buy and ${st.ns} sell trades across 5 exchanges.`;
+  const pace = (v,a) => a ? (v/a).toFixed(2)+'×' : '–';
+  $('paceB').textContent = pace(st.B, st.avgB); $('paceS').textContent = pace(st.S, st.avgS);
+  $('paceBn').textContent = st.avgB ? `usual ${usd(st.avgB)} a minute` : 'learning: needs a minute';
+  $('paceSn').textContent = st.avgS ? `usual ${usd(st.avgS)} a minute` : 'learning: needs a minute';
+  // connection status
+  const on = Object.keys(VENUES).filter(k => S.venues[k] && now - S.venues[k] < 15000);
+  $('liveDot').className = 'dot' + (on.length ? ' on' : '');
+  $('liveTxt').textContent = on.length ? `Live · ${on.length} of 5 sources` : 'Connecting…';
+  $('live').title = Object.entries(VENUES).map(([k,n]) => `${n}: ${on.includes(k)?'live':'waiting'}`).join('\n');
+  paintCalls();
+}
+function paintCalls(){
+  const done = S.rec.filter(r=>r.res && r.res!=='flat'), hits = done.filter(r=>r.res==='right').length;
+  $('recSum').textContent = done.length ? `${hits} of ${done.length} calls were right 60 seconds later (${Math.round(hits/done.length*100)}%). Saved on this computer.` : 'Each "who\'s trading faster" call is checked 60 seconds later.';
+  $('rec').innerHTML = S.rec.length ? S.rec.slice(0,40).map(r=>`<tr><td class="num">${etS.format(new Date(r.t))}</td><td class="${r.call==='BUYERS'?'up':'dn'}">${r.call==='BUYERS'?'Buyers':'Sellers'}</td><td class="num">${money(r.p)}</td><td class="num">${r.p2?money(r.p2):'checking…'}</td><td class="r ${r.res==='right'?'up':r.res==='wrong'?'dn':'mute'}">${r.res||''}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No calls yet.</td></tr>';
+}
+
+/* alerts */
+let alertsOn = store.get('bwflow_alerts', false);
+const paintAlert = () => $('alertBtn').className = 'switch' + (alertsOn?' on':'');
+$('alertBtn').onclick = async () => { alertsOn = !alertsOn; store.set('bwflow_alerts', alertsOn); if(alertsOn && 'Notification' in window && Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} } paintAlert(); };
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(()=>t.style.display='none', 6000); }
+function maybeAlert(call, st){
+  if(!alertsOn || Math.abs(st.imb) < 0.35) return;
+  const now = Date.now(); if(now - S.lastAlert[call] < 120000) return; S.lastAlert[call] = now;
+  const msg = `${SYM}: ${call==='BUYERS'?'buyers':'sellers'} took over (${usd(call==='BUYERS'?st.B:st.S)} in the last minute)`;
+  toast(msg);
+  try{ const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = call==='BUYERS'?880:440; g.gain.value = 0.08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+0.25); }catch(e){}
+  try{ if('Notification' in window && Notification.permission==='granted') new Notification('Big Wheal Flow', {body:msg}); }catch(e){}
+}
+
+/* book + fills */
+function paintBook(){
+  if(!S.bookDirty || !S.book) return; S.bookDirty = false;
+  const {asks, bids} = S.book, mx = Math.max(...asks.map(a=>a[1]*a[0]), ...bids.map(b=>b[1]*b[0]), 1);
+  const row = (p,q,cls) => `<tr><td class="num ${cls}">${money(p)}</td><td class="num r">${usd(p*q)}<i style="width:${(p*q/mx*100).toFixed(0)}%;background:var(--${cls})"></i></td></tr>`;
+  $('book').innerHTML = asks.slice().sort((a,b)=>b[0]-a[0]).map(a=>row(a[0],a[1],'dn')).join('') + `<tr><td colspan="2" style="padding:2px 0;border-top:1px solid var(--line)"></td></tr>` + bids.slice().sort((a,b)=>b[0]-a[0]).map(b=>row(b[0],b[1],'up')).join('');
+  const sa = asks.reduce((x,a)=>x+a[0]*a[1],0), sb = bids.reduce((x,b)=>x+b[0]*b[1],0);
+  $('bookImb').textContent = `From OKX. Spread ${money(Math.min(...asks.map(a=>a[0]))-Math.max(...bids.map(b=>b[0])), asks[0][0])}. Waiting in the top 5 levels: ${usd(sb)} to buy, ${usd(sa)} to sell.`;
+}
+function paintFills(){
+  if(!S.fillsDirty) return; S.fillsDirty = false;
+  $('fills').innerHTML = S.fills.map(f=>`<tr><td class="num">${etS.format(new Date(f.t))}</td><td class="${f.b?'up':'dn'}">${f.b?'Buy':'Sell'}</td><td class="num">${usd(f.usd)}</td><td>${VENUES[f.venue]}</td><td class="num r">${money(f.p)}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">Waiting for a trade of ${usd(BIG[SYM])} or more…</td></tr>`;
+}
+
+/* chart */
+const cv = $('chart'); let hoverX = null;
+function drawChart(){
+const r = cv.getBoundingClientRect(), dpr = devicePixelRatio||1;
+if(cv.width !== Math.round(r.width*dpr) || cv.height !== Math.round(r.height*dpr)){ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr); }
+const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+const W = r.width, H = r.height, GR = '#7fd88a', RD = '#e5636f', GRID = '#1d2025', LBL = '#9aa0a6';
+g.fillStyle = '#0a0b0d'; g.fillRect(0,0,W,H);
+const R = 84, L = 0, top = 14, vh = Math.round(H*0.13), ph = H - vh - 26, vt = H - vh - 2;
+const nowM = minute(Date.now()), N = Math.max(24, Math.min(60, Math.floor((W-R)/19)));
+const cs = []; for(let i=N-1;i>=0;i--){ const c = S.candles.get(nowM - i*60000); cs.push(c && c.o!=null ? c : {m:nowM-i*60000, empty:true, bv:c?.bv||0, sv:c?.sv||0}); }
+const real = cs.filter(c=>!c.empty);
+g.font = '13px "Roboto Mono", ui-monospace, monospace';
+if(!real.length){ g.fillStyle = LBL; g.fillText('Waiting for trades…', 16, 30); return; }
+let lo = Math.min(...real.map(c=>c.l)), hi = Math.max(...real.map(c=>c.h));
+const showPtb = MK.ptb && MK.sym===SYM && S.last && Math.abs(MK.ptb-S.last)/S.last < 0.006;
+if(showPtb){ lo = Math.min(lo, MK.ptb); hi = Math.max(hi, MK.ptb); }
+const pad = (hi-lo)*0.1 || hi*0.001; lo -= pad; hi += pad;
+const cw = (W-L-R)/N, X = i => L + i*cw + cw/2, Y = v => top + (hi-v)/(hi-lo)*(ph-top);
+const d = dp(hi), plain = v => fmt(v, d);
+// grid
+g.lineWidth = 1; g.strokeStyle = GRID;
+for(let k=0;k<=7;k++){ const y = Math.round(top + k*(ph-top)/7)+0.5; g.beginPath(); g.moveTo(0,y); g.lineTo(W-R,y); g.stroke(); g.fillStyle = LBL; g.textAlign = 'left'; g.fillText(plain(hi-(hi-lo)*k/7), W-R+10, y+5); }
+cs.forEach((c,i)=>{ if(c.m % 300000 === 0){ const x = Math.round(L+i*cw)+0.5; g.strokeStyle = GRID; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } });
+// trend line (4-minute EMA of closes) with a glow that fades downward
+const k = 2/(4+1); let e = null; const pts = [];
+cs.forEach((c,i)=>{ if(c.empty) return; e = e==null ? c.c : c.c*k + e*(1-k); pts.push([X(i), Y(e), i]); });
+const depth = (ph-top)*0.32;
+for(let j=1;j<pts.length;j++){
+  const [x0,y0] = pts[j-1], [x1,y1] = pts[j], col = y1 <= y0 ? GR : RD;
+  const grad = g.createLinearGradient(0, Math.min(y0,y1), 0, Math.max(y0,y1)+depth);
+  grad.addColorStop(0, col==GR ? 'rgba(127,216,138,.22)' : 'rgba(229,99,111,.22)'); grad.addColorStop(1, 'rgba(10,11,13,0)');
+  g.fillStyle = grad; g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1,y1); g.lineTo(x1,y1+depth); g.lineTo(x0,y0+depth); g.closePath(); g.fill();
+}
+// candles
+cs.forEach((c,i)=>{
+  if(c.empty) return;
+  const x = X(i), bw = Math.max(3, cw*0.62), col = c.c >= c.o ? GR : RD;
+  g.globalAlpha = c.live===false ? 0.55 : 1;
+  g.strokeStyle = col; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, Y(c.h)); g.lineTo(x, Y(c.l)); g.stroke();
+  const y1 = Y(Math.max(c.o,c.c)), y2 = Y(Math.min(c.o,c.c)); g.fillStyle = col; g.fillRect(x-bw/2, y1, bw, Math.max(2, y2-y1));
+  g.globalAlpha = 1;
+});
+// thick trend line on top
+g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 5;
+for(let j=1;j<pts.length;j++){ const [x0,y0] = pts[j-1], [x1,y1] = pts[j]; g.strokeStyle = y1 <= y0 ? GR : RD; g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1,y1); g.stroke(); }
+g.lineWidth = 1; g.lineCap = 'butt';
+// price to beat
+if(showPtb){ const y = Y(MK.ptb), yl = S.last ? Y(S.last) : -999, ty = Math.abs(y-yl) < 25 ? (y <= yl ? yl-25 : yl+25) : y; g.strokeStyle = '#fdd663'; g.setLineDash([2,4]); g.beginPath(); g.moveTo(0,y); g.lineTo(W-R,y); g.stroke(); g.setLineDash([]); g.fillStyle = '#fdd663'; g.fillRect(W-R, ty-11, R, 22); g.fillStyle = '#1a1400'; g.fillText(plain(MK.ptb), W-R+8, ty+5); g.font = '10px Inter, sans-serif'; g.fillStyle = '#fdd663'; g.textAlign = 'right'; g.fillText('PRICE TO BEAT', W-R-6, y-6); g.textAlign = 'left'; g.font = '13px "Roboto Mono", ui-monospace, monospace'; }
+// current price
+if(S.last){ const last = real[real.length-1], col = last.c >= last.o ? GR : RD, y = Y(S.last);
+  g.strokeStyle = col; g.setLineDash([4,4]); g.beginPath(); g.moveTo(0,y); g.lineTo(W-R,y); g.stroke(); g.setLineDash([]);
+  g.fillStyle = col; g.fillRect(W-R, y-12, R, 24); g.fillStyle = '#0a0b0d'; g.fillText(plain(S.last), W-R+8, y+5); }
+// volume: stacked, sold at the bottom, bought on top
+const vmaxL = Math.max(...cs.filter(c=>c.live!==false).map(c=>c.bv+c.sv), 1), vmaxH = Math.max(...cs.filter(c=>c.live===false).map(c=>c.bv+c.sv), 1);
+cs.forEach((c,i)=>{ const x = X(i), bw = Math.max(3, cw*0.62), vmax = c.live===false ? vmaxH : vmaxL, hs = c.sv/vmax*vh, hb = c.bv/vmax*vh;
+  g.fillStyle = '#6b2b35'; g.fillRect(x-bw/2, H-hs, bw, hs); g.fillStyle = '#2f6b3d'; g.fillRect(x-bw/2, H-hs-hb, bw, hb); });
+// hover
+const tip = $('tip');
+if(hoverX!=null){ const i = Math.floor((hoverX-L)/cw), c = cs[i];
+  if(c && (c.bv||c.sv||!c.empty)){ g.strokeStyle = '#5f6368'; g.setLineDash([3,3]); g.beginPath(); g.moveTo(X(i), 0); g.lineTo(X(i), H); g.stroke(); g.setLineDash([]);
+    tip.innerHTML = `<b>${etT.format(new Date(c.m))}</b>${c.live===false?' · earlier, split estimated':''}<br>${c.empty?'':`open ${money(c.o)} · close ${money(c.c)}<br>`}<span class="up">bought ${usd(c.bv)}${c.live?` (${c.bn} trades)`:''}</span><br><span class="dn">sold ${usd(c.sv)}${c.live?` (${c.sn} trades)`:''}</span>`;
+    tip.style.display = 'block'; } else tip.style.display = 'none'; }
+else tip.style.display = 'none';
+}
+cv.addEventListener('mousemove', e=>{ const r = cv.getBoundingClientRect(); hoverX = e.clientX - r.left; const t = $('tip'); t.style.left = (e.clientX+14)+'px'; t.style.top = (e.clientY+14)+'px'; });
+cv.addEventListener('mouseleave', ()=>{ hoverX = null; });
+
+/* ================= Polymarket 15-minute market ================= */
+const MK = {sym:null, ts:0, end:0, ids:[], title:'', slug:'', book:{}, ltp:{}, ptb:null, exact:false, cl:null, gen:0, ws:[], series:[]};
+function mkStop(){ MK.gen++; for(const w of MK.ws) try{ w.close(); }catch(e){} MK.ws = []; }
+function mkStart(){
+  mkStop(); const gen = MK.gen; Object.assign(MK, {sym:SYM, ts:0, end:0, ids:[], title:'', slug:'', ptb:null, cl:null, series:[]});
+  if(!POLY[SYM]) return;
+  const rt = new WebSocket('wss://ws-live-data.polymarket.com'); MK.ws.push(rt); let ping;
+  rt.onopen = () => { rt.send(JSON.stringify({action:'subscribe', subscriptions:[{topic:'crypto_prices_chainlink', type:'*', filters:JSON.stringify({symbol:POLY[SYM]+'/usd'})}]})); ping = setInterval(()=>{ try{rt.send('PING')}catch(e){} }, 5000); };
+  rt.onmessage = e => { if(gen!==MK.gen) return; let m; try{ m = JSON.parse(e.data); }catch(x){ return; } const p = m.payload; if(!p) return;
+    const pts = p.data ? p.data.map(d=>[d.timestamp,d.value]) : (p.value!=null ? [[p.timestamp,p.value]] : []);
+    for(const [t,v] of pts){ MK.series.push([t,v]); if(MK.ts && MK.ptb==null && t >= MK.ts*1000){ MK.ptb = v; MK.exact = t - MK.ts*1000 < 3000; } MK.cl = v; }
+    if(MK.series.length > 2000) MK.series.splice(0, MK.series.length-2000); };
+  rt.onclose = () => { clearInterval(ping); if(gen===MK.gen) setTimeout(()=>{ if(gen===MK.gen) mkStart(); }, 4000); };
+  mkWindow(gen);
+}
+async function mkWindow(gen){
+  const ts = Math.floor(Date.now()/900000)*900;
+  if(gen!==MK.gen || ts===MK.ts || MK.loading===ts) return;
+  MK.loading = ts; let ev = null;
+  for(let i=0;i<20 && !ev && gen===MK.gen;i++){ try{ ev = (await (await fetch(`https://gamma-api.polymarket.com/events?slug=${POLY[SYM]}-updown-15m-${ts}`)).json())[0]; }catch(e){} if(!ev) await new Promise(r=>setTimeout(r,3000)); }
+  MK.loading = 0;
+  if(!ev || gen!==MK.gen) return;
+  try{ MK.clob && MK.clob.close(); }catch(e){}
+  const m = ev.markets[0];
+  Object.assign(MK, {ts, end:ts+900, ids:JSON.parse(m.clobTokenIds), title:ev.title, slug:ev.slug, book:{}, ltp:{}, ptb:null, exact:false});
+  const s0 = MK.series.find(p=>p[0] >= ts*1000); if(s0){ MK.ptb = s0[1]; MK.exact = s0[0]-ts*1000 < 3000; }
+  for(const id of MK.ids){ try{ const b = await (await fetch(`https://clob.polymarket.com/book?token_id=${id}`)).json(); mkSetBook(id, b.bids||[], b.asks||[]); if(b.last_trade_price) MK.ltp[id] = +b.last_trade_price; }catch(e){} }
+  const ws = MK.clob = new WebSocket('wss://ws-subscriptions-clob.polymarket.com/ws/market'); MK.ws.push(ws); let ping;
+  ws.onopen = () => { ws.send(JSON.stringify({assets_ids:MK.ids, type:'market'})); ping = setInterval(()=>{ try{ws.send('PING')}catch(e){} }, 10000); };
+  ws.onmessage = e => { if(gen!==MK.gen || !e.data || e.data==='PONG') return; let msg; try{ msg = JSON.parse(e.data); }catch(x){ return; }
+    for(const x of (Array.isArray(msg)?msg:[msg])){
+      if(x.event_type==='book' || (x.bids && x.asks && x.asset_id)) mkSetBook(x.asset_id, x.bids, x.asks);
+      else if(x.price_changes) for(const c of x.price_changes){ const B = MK.book[c.asset_id] || (MK.book[c.asset_id] = {bids:new Map(), asks:new Map()}); const sd = c.side==='BUY' ? B.bids : B.asks; +c.size===0 ? sd.delete(+c.price) : sd.set(+c.price, +c.size); }
+      else if(x.event_type==='last_trade_price') MK.ltp[x.asset_id] = +x.price;
+    } };
+  ws.onclose = () => clearInterval(ping);
+}
+function mkSetBook(id, bids, asks){ const B = MK.book[id] = {bids:new Map(), asks:new Map()}; for(const l of bids) if(+l.size>0) B.bids.set(+l.price,+l.size); for(const l of asks) if(+l.size>0) B.asks.set(+l.price,+l.size); }
+function mkBest(id){ const B = MK.book[id]; if(!B) return {}; const b = [...B.bids.keys()], a = [...B.asks.keys()]; return {bid:b.length?Math.max(...b):null, ask:a.length?Math.min(...a):null}; }
+function mkShown(id){ const {bid,ask} = mkBest(id); if(bid!=null && ask!=null && ask-bid <= 0.10) return (bid+ask)/2; return MK.ltp[id] ?? (bid ?? ask ?? null); }
+
+/* ================= signal ================= */
+const SIG = Object.assign({gamma:0.25, startMin:5, edge:0.04, lookback:96}, store.get('bw_sig_cfg', {}));
+SIG.log = store.get('bw_sig_log', []); SIG.bt = null; SIG.running = false;
+const saveCfg = () => store.set('bw_sig_cfg', {gamma:SIG.gamma, startMin:SIG.startMin, edge:SIG.edge, lookback:SIG.lookback});
+const Phi = z => { const t = 1/(1+0.2316419*Math.abs(z)), d = 0.3989423*Math.exp(-z*z/2); const p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z>0 ? 1-p : p; };
+const fee = a => 0.07*a*(1-a);
+function rule({gap, sigma, minsLeft, minsIn, share, askUp, askDn}){
+  if(minsIn < SIG.startMin) return {sig:'WAIT', why:`The signal starts at minute ${SIG.startMin} of each window.`};
+  if(minsLeft < 0.5) return {sig:'WAIT', why:'This window is about to close.'};
+  if(!(sigma>0) || gap==null) return {sig:'WAIT', why:'Collecting enough data…'};
+  const z = gap/(sigma*Math.sqrt(minsLeft)) + SIG.gamma*(share-0.5)*2, p = Phi(z);
+  const evU = askUp!=null ? p - askUp - fee(askUp) : -1, evD = askDn!=null ? (1-p) - askDn - fee(askDn) : -1;
+  const out = {p, z, evU, evD};
+  if(evU >= SIG.edge && evU >= evD) return {...out, sig:'BUY UP', why:`Model gives Up ${Math.round(p*100)}%, priced at ${Math.round(askUp*100)}¢. Edge ${(evU*100).toFixed(1)}¢ after fees.`};
+  if(evD >= SIG.edge) return {...out, sig:'BUY DOWN', why:`Model gives Down ${Math.round((1-p)*100)}%, priced at ${Math.round(askDn*100)}¢. Edge ${(evD*100).toFixed(1)}¢ after fees.`};
+  return {...out, sig:'WAIT', why:`Model gives Up ${Math.round(p*100)}%. The best edge, ${(Math.max(evU,evD)*100).toFixed(1)}¢, is under your ${Math.round(SIG.edge*100)}¢ minimum.`};
+}
+const pnl = (side, ask, upWon) => ((side==='BUY UP') === upWon ? 1/ask - 1 : -1) - 0.07*(1-ask);
+function liveSigma(){
+  const nowM = minute(Date.now()), cl = [];
+  for(let i=61;i>=1;i--){ const c = S.candles.get(nowM - i*60000); if(c && c.c!=null) cl.push(c.c); }
+  if(cl.length < 15) return null;
+  const d = cl.slice(1).map((v,i)=>v-cl[i]), m = d.reduce((a,b)=>a+b,0)/d.length;
+  return Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(d.length-1));
+}
+function liveShare(){ const cut = Date.now()-180000; let b=0, s=0; for(let i=S.trades.length-1;i>=0;i--){ const x = S.trades[i]; if(x.t<cut) break; x.b ? b+=x.usd : s+=x.usd; } return b+s>0 ? b/(b+s) : 0.5; }
+const ICON = {up:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>', dn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg>', wait:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'};
+function tickMarketAndSignal(){
+  const now = Date.now(), poly = !!POLY[SYM];
+  if(poly && MK.ts && now >= MK.end*1000) mkWindow(MK.gen);
+  const [u, d] = MK.ids, bu = u ? mkBest(u) : {}, bd = d ? mkBest(d) : {}, pu = u ? mkShown(u) : null, pd = d ? mkShown(d) : null;
+  const px = MK.cl ?? S.last;
+  // price column
+  $('pxLabel').textContent = poly ? `${SYM} price · Chainlink` : `${SYM} price`;
+  $('px').textContent = px!=null ? money(px) : '–';
+  $('ptb').textContent = poly && MK.ptb!=null ? money(MK.ptb, px) + (MK.exact ? '' : ' (approx.)') : '–';
+  const gap = poly && px!=null && MK.ptb!=null ? px - MK.ptb : null;
+  $('gap').innerHTML = gap==null ? '–' : `<span class="${gap>=0?'up':'dn'}">${gap>=0?'+':'−'}${money(Math.abs(gap), px)}</span>`;
+  const left = MK.end ? Math.max(0, MK.end*1000-now) : 0;
+  $('clock').textContent = MK.end ? `${String(Math.floor(left/60000)).padStart(2,'0')}:${String(Math.floor(left/1000)%60).padStart(2,'0')}` : '--:--';
+  $('prog').style.width = MK.end ? (100 - left/9000).toFixed(1)+'%' : '0';
+  $('winLbl').textContent = MK.title ? MK.title.replace(/^.* - /,'').replace(/^[A-Za-z]+ \d+, /,'') : (poly ? 'loading window…' : 'no 15-min market');
+  // market column
+  $('upP').textContent = pu==null ? '–' : Math.round(pu*100)+'¢'; $('dnP').textContent = pd==null ? '–' : Math.round(pd*100)+'¢';
+  $('upBA').textContent = bu.ask!=null ? `Up · buy at ${Math.round(bu.ask*100)}¢` : 'Up'; $('dnBA').textContent = bd.ask!=null ? `Down · buy at ${Math.round(bd.ask*100)}¢` : 'Down';
+  $('splitI').style.width = ((pu ?? 0.5)*100).toFixed(1)+'%';
+  if(MK.slug) $('mkLink').href = `https://polymarket.com/event/${MK.slug}`;
+  // signal
+  let r;
+  if(!poly) r = {sig:'WAIT', why:`Polymarket has no 15-minute market for ${SYM}. Pick BTC, ETH, SOL, XRP or DOGE.`};
+  else r = rule({gap, sigma:liveSigma(), minsLeft:left/60000, minsIn:MK.ts ? (now-MK.ts*1000)/60000 : 0, share:liveShare(), askUp:bu.ask, askDn:bd.ask});
+  const pill = $('sigPill');
+  pill.className = 'pill' + (r.sig==='BUY UP'?' u':r.sig==='BUY DOWN'?' d':'');
+  pill.innerHTML = (r.sig==='BUY UP'?ICON.up:r.sig==='BUY DOWN'?ICON.dn:ICON.wait) + `<span id="sigLab">${r.sig==='WAIT'?'Wait':r.sig==='BUY UP'?'Buy Up':'Buy Down'}</span>`;
+  $('sigWhy').textContent = r.why;
+  $('sgP').textContent = r.p!=null ? Math.round(r.p*100)+'%' : '–';
+  $('sgZ').textContent = r.z!=null ? (r.z>=0?'+':'')+r.z.toFixed(2) : '–';
+  if(r.sig!=='WAIT' && MK.ts && !SIG.log.find(x=>x.slug===MK.slug)){ SIG.log.unshift({slug:MK.slug, sym:SYM, ts:MK.ts, t:now, sig:r.sig, ask:r.sig==='BUY UP'?bu.ask:bd.ask, p:r.p, res:null}); store.set('bw_sig_log', SIG.log.slice(0,200)); paintSigHist(); }
+  const bt = SIG.bt && SIG.bt.sym===SYM ? SIG.bt : null, liveDone = SIG.log.filter(x=>x.sym===SYM && x.res!=null), liveWon = liveDone.filter(x=>x.res==='won').length;
+  $('sigBack').innerHTML = [bt ? `Look-back: won <b>${bt.won} of ${bt.sig}</b> signals, <b class="${bt.net>=0?'up':'dn'}">${bt.net>=0?'+':'−'}$${Math.abs(bt.net).toFixed(2)}</b> per $1.` : 'Run the look-back to see its record.', liveDone.length ? `Live: won <b>${liveWon} of ${liveDone.length}</b>.` : ''].join(' ');
+}
+async function scoreLog(){
+  let changed = false;
+  for(const x of SIG.log){ if(x.res!=null || Date.now() < (x.ts+960)*1000) continue;
+    try{ const ev = (await (await fetch(`https://gamma-api.polymarket.com/events?slug=${x.slug}`)).json())[0]; if(!ev || !ev.closed) continue;
+      const upWon = JSON.parse(ev.markets[0].outcomePrices).map(Number)[0] > 0.5; x.res = ((x.sig==='BUY UP') === upWon) ? 'won' : 'lost'; x.pnl = pnl(x.sig, x.ask, upWon); changed = true; }catch(e){} }
+  if(changed){ store.set('bw_sig_log', SIG.log.slice(0,200)); paintSigHist(); }
+}
+function paintSigHist(){
+  const rows = SIG.log.filter(x=>x.sym===SYM);
+  $('sigHist').innerHTML = rows.length ? rows.slice(0,60).map(x=>`<tr><td class="num">${etT.format(new Date(x.ts*1000))}</td><td class="${x.sig==='BUY UP'?'up':'dn'}">${x.sig==='BUY UP'?'Buy Up':'Buy Down'}</td><td class="num">${Math.round(x.ask*100)}¢</td><td class="${x.res==='won'?'up':x.res==='lost'?'dn':'mute'}">${x.res||'pending'}</td><td class="num r">${x.pnl!=null?(x.pnl>=0?'+':'−')+'$'+Math.abs(x.pnl).toFixed(2):''}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No live signals yet. The first Buy signal in each window is recorded and scored when Polymarket settles it.</td></tr>';
+}
+
+/* look-back */
+async function runBacktest(){
+  if(SIG.running) return;
+  const prog = t => $('btProg').textContent = t;
+  if(!POLY[SYM]){ prog(`Polymarket has no 15-minute market for ${SYM} to test.`); return; }
+  SIG.running = true; $('btRun').disabled = true;
+  const sym = SYM, coin = POLY[sym], N = SIG.lookback, startMin = SIG.startMin;
+  try{
+    prog('Getting past results from Polymarket…');
+    let evs = [];
+    for(let off=0; evs.length < N+2; off+=100){ const a = await (await fetch(`https://gamma-api.polymarket.com/events?series_slug=${coin}-up-or-down-15m&closed=true&limit=100&offset=${off}&order=endDate&ascending=false`)).json(); if(!a.length) break; evs = evs.concat(a); }
+    evs = evs.filter(e=>e.closed && e.eventMetadata?.priceToBeat && e.markets?.[0]?.outcomePrices).slice(0, N);
+    const tsOf = e => +e.slug.split('-').pop();
+    const t0 = Math.min(...evs.map(tsOf)) - 3900, t1 = Math.max(...evs.map(tsOf)) + 900;
+    prog('Getting price history…');
+    const cb = new Map();
+    for(let s=t0; s<t1; s+=300*60){ const e = Math.min(t1, s+299*60); const a = await (await fetch(`https://api.exchange.coinbase.com/products/${sym}-USD/candles?granularity=60&start=${new Date(s*1000).toISOString()}&end=${new Date(e*1000).toISOString()}`)).json(); if(Array.isArray(a)) for(const k of a) cb.set(k[0], k[4]); await new Promise(r=>setTimeout(r,150)); }
+    const bu = new Map();
+    for(let s=t0; s<t1; s+=1000*60){ try{ const a = await (await fetch(`https://api.binance.us/api/v3/klines?symbol=${sym}USDT&interval=1m&startTime=${s*1000}&limit=1000`)).json(); if(Array.isArray(a)) for(const k of a) bu.set(k[0]/1000, [+k[5], +k[9]]); }catch(e){} }
+    const rows = [], work = evs.slice(); let done = 0;
+    async function testOne(ev){
+      const ts = tsOf(ev), td = ts + startMin*60, ptb = +ev.eventMetadata.priceToBeat, upWon = JSON.parse(ev.markets[0].outcomePrices).map(Number)[0] > 0.5;
+      const px = cb.get(td-60); if(px==null) return {ts, skip:'no price'};
+      const cl = []; for(let k=61;k>=1;k--){ const v = cb.get(td-60-k*60); if(v!=null) cl.push(v); }
+      if(cl.length < 15) return {ts, skip:'no history'};
+      const dd = cl.slice(1).map((v,i)=>v-cl[i]), mu = dd.reduce((a,b)=>a+b,0)/dd.length, sigma = Math.sqrt(dd.reduce((a,b)=>a+(b-mu)**2,0)/(dd.length-1));
+      let bv=0, tv=0; for(let k=1;k<=3;k++){ const x = bu.get(td-k*60); if(x){ tv+=x[0]; bv+=x[1]; } } const share = tv>0 ? bv/tv : 0.5;
+      let mkt = null;
+      try{ const tok = JSON.parse(ev.markets[0].clobTokenIds)[0]; const h = await (await fetch(`https://clob.polymarket.com/prices-history?market=${tok}&startTs=${ts}&endTs=${td}&fidelity=1`)).json(); const pts = (h.history||[]).filter(p=>p.t<=td); if(pts.length) mkt = pts[pts.length-1].p; }catch(e){}
+      if(mkt==null) return {ts, skip:'no market price'};
+      const askUp = Math.min(0.99, mkt+0.01), askDn = Math.min(0.99, 1-mkt+0.01);
+      const r = rule({gap:px-ptb, sigma, minsLeft:15-startMin, minsIn:startMin, share, askUp, askDn});
+      return {ts, ptb, gap:px-ptb, p:r.p, mkt, sig:r.sig, upWon, pl: r.sig==='WAIT' ? 0 : pnl(r.sig, r.sig==='BUY UP'?askUp:askDn, upWon)};
+    }
+    await Promise.all(Array.from({length:6}, async () => { while(work.length){ rows.push(await testOne(work.shift())); prog(`Replaying windows… ${++done} of ${evs.length}`); } }));
+    rows.sort((a,b)=>b.ts-a.ts);
+    const ok = rows.filter(r=>!r.skip), fired = ok.filter(r=>r.sig!=='WAIT'), won = fired.filter(r=>(r.sig==='BUY UP')===r.upWon), net = fired.reduce((a,r)=>a+r.pl,0);
+    const acc = k => ok.filter(r=>(r[k]>=0.5)===r.upWon).length/ok.length, brier = k => ok.reduce((a,r)=>a+(r[k]-(r.upWon?1:0))**2,0)/ok.length;
+    SIG.bt = {sym, n:ok.length, sig:fired.length, won:won.length, net, rows:ok};
+    const pct = v => Math.round(v*100)+'%';
+    $('btSum').innerHTML = `<div class="stat"><small>Windows</small><div class="v num">${ok.length}</div></div>
+      <div class="stat"><small>Said Buy</small><div class="v num">${fired.length}</div><small>${fired.filter(r=>r.sig==='BUY UP').length} Up · ${fired.filter(r=>r.sig==='BUY DOWN').length} Down</small></div>
+      <div class="stat"><small>Won</small><div class="v num">${fired.length ? pct(won.length/fired.length) : '–'}</div><small>${won.length} of ${fired.length}</small></div>
+      <div class="stat"><small>Net per $1</small><div class="v num ${net>=0?'up':'dn'}">${net>=0?'+':'−'}$${Math.abs(net).toFixed(2)}</div><small>after fees</small></div>`;
+    $('btNote').textContent = `At minute ${startMin}, the model picked the winner ${pct(acc('p'))} of the time and the market's price ${pct(acc('mkt'))}. ${brier('p') < brier('mkt') ? 'The model forecast better than the market in this sample.' : 'The market forecast better than the model in this sample.'} Past results don't guarantee future ones.`;
+    $('btRows').innerHTML = rows.slice(0,150).map(r => r.skip ? `<tr class="mute"><td class="num">${etT.format(new Date(r.ts*1000))}</td><td colspan="6">skipped: ${r.skip}</td></tr>` : `<tr><td class="num">${etT.format(new Date(r.ts*1000))}</td><td class="num ${r.gap>=0?'up':'dn'}">${r.gap>=0?'+':'−'}${money(Math.abs(r.gap), r.ptb)}</td><td class="num">${pct(r.p)}</td><td class="num">${pct(r.mkt)}</td><td class="${r.sig==='BUY UP'?'up':r.sig==='BUY DOWN'?'dn':'mute'}">${r.sig==='WAIT'?'Wait':r.sig==='BUY UP'?'Buy Up':'Buy Down'}</td><td class="${r.upWon?'up':'dn'}">${r.upWon?'Up':'Down'}</td><td class="num r ${r.pl>0?'up':r.pl<0?'dn':'mute'}">${r.sig==='WAIT'?'':(r.pl>=0?'+':'−')+'$'+Math.abs(r.pl).toFixed(2)}</td></tr>`).join('');
+    $('btHow').textContent = `How it replays: at minute ${startMin} of each past window it takes the Coinbase price (close to, not exactly, the Chainlink price Polymarket settles on), the coin's usual 1-minute move over the hour before, the Binance.US buy/sell split for the 3 minutes before, and Polymarket's last traded Up price at that moment, assuming you could buy 1¢ above it. That last price can be a few minutes old, which can make edges look bigger than they were. Results are Polymarket's official outcomes.`;
+    prog(`Tested the last ${ok.length} ${sym} windows${rows.length-ok.length ? ` (${rows.length-ok.length} skipped for missing data)` : ''}.`);
+  }catch(e){ prog('Look-back failed: ' + e.message); }
+  SIG.running = false; $('btRun').disabled = false;
+}
+
+/* ================= controls ================= */
+const opts = (id, list, cur, label) => { $(id).innerHTML = list.map(v=>`<option value="${v}" ${v==cur?'selected':''}>${label(v)}</option>`).join(''); };
+opts('cStart', [2,3,5,7,10], SIG.startMin, v=>v);
+opts('cEdge', [0.02,0.04,0.06,0.08], SIG.edge, v=>Math.round(v*100)+'¢');
+opts('cGam', [0,0.25,0.5], SIG.gamma, v=>({0:'None',0.25:'Some',0.5:'More'})[v]);
+opts('cLook', [48,96,192,288], SIG.lookback, v=>`Last ${v/4} hours`);
+$('cStart').onchange = e => { SIG.startMin = +e.target.value; saveCfg(); };
+$('cEdge').onchange = e => { SIG.edge = +e.target.value; saveCfg(); };
+$('cGam').onchange = e => { SIG.gamma = +e.target.value; saveCfg(); };
+$('cLook').onchange = e => { SIG.lookback = +e.target.value; saveCfg(); };
+$('btRun').onclick = runBacktest;
+$('tabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on', x===b)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id===b.dataset.p)); };
+
+function switchSym(s){
+  for(const w of (S?.sockets||[])) try{ w.close(); }catch(e){}
+  SYM = s; try{ history.replaceState(null, '', location.pathname + '?s=' + s); }catch(e){}
+  resetState(); SIG.bt = null;
+  $('fills').innerHTML = `<tr><td colspan="5" class="empty">Waiting for a trade of ${usd(BIG[SYM])} or more…</td></tr>`; $('book').innerHTML = '';
+  $('btSum').querySelectorAll('.v').forEach(v=>v.textContent='–'); $('btNote').textContent = ''; $('btProg').textContent = `Replay the signal on ${s}'s past windows with Polymarket's real results.`;
+  $('btRows').innerHTML = '<tr><td colspan="7" class="empty">Run the look-back to see each window.</td></tr>';
+  document.title = `${s} · Big Wheal Flow`;
+  drawChips(); startFeeds(); seedHistory(); mkStart(); paintSigHist(); paintCalls();
+}
+paintAlert();
+switchSym(SYM);
+refreshStrip(); setInterval(refreshStrip, 60000);
+setInterval(tickFlow, 1000);
+setInterval(()=>{ tickMarketAndSignal(); drawChart(); paintBook(); paintFills(); }, 500);
+setInterval(drawChips, 2000);
+setInterval(scoreLog, 60000); scoreLog();
+window.addEventListener('resize', drawChart);
+</script>
+<script>
+/* ================= Prediction: what history says about the next window ================= */
+(function(){
+const P = {days: store.get('bw_pred_days', 30), have: null, busy: false};
+const st = document.createElement('style');
+st.textContent = `.pred h3{margin:0;font-size:16px;font-weight:600}
+.pmain{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:900px){.pmain{grid-template-columns:1fr}}
+.pbig{background:var(--s2);border-radius:14px;padding:16px 18px}
+.pbig .q{font-size:13.5px;color:var(--mute)}
+.pbig .a{display:flex;gap:10px;margin:10px 0 6px}
+.pbig .a div{flex:1;border-radius:12px;padding:10px 12px;background:var(--surface)}
+.pbig .a b{display:block;font:600 28px "Roboto Mono",monospace}
+.pbig .a .u b{color:var(--up)}.pbig .a .d b{color:var(--dn)}
+.pbar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin:6px 0 10px;background:var(--dn)}.pbar i{background:var(--up)}
+.verdict{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--surface)}
+.verdict.flip{color:var(--mute)}.verdict.lean{color:var(--amber);font-weight:500}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scen div{background:var(--s2);border-radius:12px;padding:10px 12px;font-size:13px}
+.scen b{font:600 18px "Roboto Mono",monospace}
+.ptab td,.ptab th{padding:6px 8px}
+.pill2{font-size:11.5px;border-radius:999px;padding:2px 8px;background:var(--s2);color:var(--mute);white-space:nowrap}
+.pill2.lean{background:var(--blue-bg);color:var(--blue)}
+.heat{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;margin-top:8px}
+.heat i{height:18px;border-radius:3px;display:block;cursor:default}
+.heat i.now{outline:2px solid var(--ink);outline-offset:1px}
+.hx{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px}`;
+document.head.appendChild(st);
+
+const sec = document.createElement('section'); sec.className = 'card pred'; sec.id = 'predCard'; sec.style.marginTop = '16px';
+sec.innerHTML = `<div class="head"><h3>Prediction <span class="mute" style="font-weight:400;font-size:13px">· what history says about the next window</span></h3>
+  <div style="display:flex;gap:8px;align-items:center"><select id="pDays">${[7,30,60,90].map(d=>`<option value="${d}" ${d==P.days?'selected':''}>Last ${d} days</option>`).join('')}</select><button class="btn fill" id="pRun">Update</button></div></div>
+  <div class="mute" style="font-size:12.5px;margin-top:6px" id="pProg">Loads every past 15-minute result from Polymarket and counts what came next.</div>
+  <div class="pmain">
+    <div class="pbig"><div class="q" id="pQ">–</div>
+      <div class="a"><div class="u"><small class="mute">Up</small><b id="pUp">–</b></div><div class="d"><small class="mute">Down</small><b id="pDn">–</b></div></div>
+      <div class="pbar"><i id="pBar" style="width:50%"></i></div>
+      <div class="verdict" id="pVerdict">–</div></div>
+    <div><div class="mute" style="font-size:12.5px;margin-bottom:8px" id="pScenQ">If the current window ends…</div><div class="scen" id="pScen"><div>–</div><div>–</div></div>
+      <div class="mute" style="font-size:12.5px;margin:14px 0 2px">Up rate by time of day (ET, 15-minute slots) · <span id="pHeatNote"></span></div>
+      <div class="heat" id="pHeat"></div><div class="heat" id="pHeat2" style="margin-top:2px"></div><div class="hx"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:45 PM</span></div></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="ptab"><thead><tr><th>When this happened…</th><th class="r">Times</th><th class="r">Next Up</th><th class="r">Next Down</th><th class="r">95% range (Up)</th><th class="r">Read</th></tr></thead><tbody id="pTable"><tr><td colspan="6" class="empty">Press Update to load the history.</td></tr></tbody></table></div>
+  <div class="mute" style="font-size:12px;margin-top:10px">Results are Polymarket's official Up/Down outcomes. "95% range" is where the true rate likely sits given how many times the pattern occurred; if it includes 50%, the pattern can't be told apart from a coin flip. Past patterns don't guarantee future results.</div>`;
+document.querySelector('.hero').after(sec);
+
+const etSlot = ts => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ts*1000)).map(x=>[x.type,x.value])); return (+p.hour)*4 + Math.floor((+p.minute)/15); };
+const slotName = s => { const h = Math.floor(s/4), m = (s%4)*15, f = (hh,mm) => `${(hh%12)||12}:${String(mm).padStart(2,'0')} ${hh<12?'AM':'PM'}`; const e = s+1, eh = Math.floor((e%96)/4), em = (e%4)*15; return `${f(h,m)}–${f(eh,em)}`; };
+const winName = ts => `${etT.format(new Date(ts*1000))}–${etT.format(new Date((ts+900)*1000))}`;
+function wilson(k, n){ if(!n) return [0,1]; const z = 1.96, p = k/n, d = 1 + z*z/n, c = (p + z*z/(2*n))/d, h = z*Math.sqrt(p*(1-p)/n + z*z/(4*n*n))/d; return [Math.max(0,c-h), Math.min(1,c+h)]; }
+const pct = v => (v*100).toFixed(1)+'%';
+
+async function load(){
+  if(P.busy || !POLY[SYM]) { if(!POLY[SYM]) $('pProg').textContent = `Polymarket has no 15-minute market for ${SYM}.`; return; }
+  P.busy = true; $('pRun').disabled = true;
+  const sym = SYM, coin = POLY[sym], key = 'bw_out_'+sym, have = store.get(key, {}), cutoff = Math.floor(Date.now()/1000) - P.days*86400;
+  const known = () => Object.keys(have).map(Number);
+  try{
+    let cursor = '';
+    for(let page=0; page < 120; page++){
+      const j = await (await fetch(`https://gamma-api.polymarket.com/events/keyset?series_slug=${coin}-up-or-down-15m&closed=true&limit=100&order=endDate&ascending=false${cursor?'&after_cursor='+encodeURIComponent(cursor):''}`)).json();
+      const a = j.events || []; cursor = j.next_cursor;
+      if(!a.length) break;
+      let fresh = 0, oldest = Infinity;
+      for(const e of a){
+        const ts = +String(e.slug).split('-').pop(); oldest = Math.min(oldest, ts);
+        let op; try{ op = JSON.parse(e.markets[0].outcomePrices).map(Number); }catch(x){ continue; }
+        const r = op[0] > 0.5 ? 1 : op[1] > 0.5 ? 0 : null; if(r==null) continue;
+        if(have[ts]===undefined) fresh++; have[ts] = r;
+      }
+      $('pProg').textContent = `Loading past ${sym} windows… ${known().filter(t=>t>=cutoff).length} so far`;
+      if(oldest < cutoff || !cursor) break;
+      if(fresh === 0 && Math.min(...known()) <= cutoff) break;   // already have everything older
+    }
+    const keep = Math.floor(Date.now()/1000) - 95*86400; for(const t of known()) if(t < keep) delete have[t];
+    store.set(key, have);
+    if(sym === SYM){ P.have = have; P.sym = sym; P.at = Date.now(); render(); }
+  }catch(e){ $('pProg').textContent = 'Could not load history: ' + e.message; }
+  P.busy = false; $('pRun').disabled = false;
+}
+
+function render(){
+  if(!P.have || P.sym !== SYM) return;
+  const H = P.have, now = Math.floor(Date.now()/1000), cutoff = now - P.days*86400;
+  const T = Object.keys(H).map(Number).filter(t=>t>=cutoff).sort((a,b)=>a-b);
+  const R = t => H[t];
+  const prev = (t, k) => { const out = []; for(let j=k;j>=1;j--){ const v = R(t-900*j); if(v===undefined) return null; out.push(v); } return out; };   // oldest..newest
+  const count = test => { let n=0, up=0; for(const t of T){ if(test(t)){ n++; up += R(t); } } return {n, up}; };
+  const cur = Math.floor(now/900)*900, last = cur-900;
+  const known = k => prev(cur, k);   // results before the window in progress
+  const curSlot = etSlot(cur), nextSlot = (curSlot+1)%96;
+  // current streak length and direction
+  let streak = 0, dir = R(last); if(dir!==undefined){ for(let j=1; R(cur-900*j)===dir; j++) streak++; }
+  const name = v => v ? 'Up' : 'Down';
+  const rows = [];
+  const add = (label, test, hot) => { const c = count(test); if(c.n) rows.push({label, ...c, hot}); return c; };
+  add('All windows (base rate)', t=>true);
+  const a1 = add('After an Up window', t=>R(t-900)===1, dir===1);
+  const b1 = add('After a Down window', t=>R(t-900)===0, dir===0);
+  for(const k of [2,3,4,5]){
+    const plus = k===5, lab = plus ? '5 or more' : k;
+    add(`After ${lab} Ups in a row`, t=>{ const p = prev(t,k); return p && p.every(v=>v===1) && (plus || R(t-900*(k+1))!==1); }, dir===1 && (plus ? streak>=5 : streak===k));
+    add(`After ${lab} Downs in a row`, t=>{ const p = prev(t,k); return p && p.every(v=>v===0) && (plus || R(t-900*(k+1))!==0); }, dir===0 && (plus ? streak>=5 : streak===k));
+  }
+  const p2 = known(2);
+  add('After Up, then Down', t=>{ const p = prev(t,2); return p && p[0]===1 && p[1]===0; }, p2 && p2[0]===1 && p2[1]===0);
+  add('After Down, then Up', t=>{ const p = prev(t,2); return p && p[0]===0 && p[1]===1; }, p2 && p2[0]===0 && p2[1]===1);
+  add(`At this time of day (${slotName(curSlot)})`, t=>etSlot(t)===curSlot, true);
+  if(dir!==undefined) add(`At this time of day, after ${dir?'an Up':'a Down'}`, t=>etSlot(t)===curSlot && R(t-900)===dir, true);
+
+  // the headline: the most specific pattern that matches right now and has enough history
+  const streakRow = streak>=2 ? rows.find(r=>r.label===`After ${streak>=5?'5 or more':streak} ${dir?'Ups':'Downs'} in a row`) : null;
+  const head = (streakRow && streakRow.n >= 30) ? streakRow : (dir===1 ? rows.find(r=>r.label==='After an Up window') : dir===0 ? rows.find(r=>r.label==='After a Down window') : rows[0]);
+  const lastTxt = dir===undefined ? `The ${winName(last)} result isn't settled yet, so this uses all windows.` : `The last window (${winName(last)}) went <b class="${dir?'up':'dn'}">${name(dir)}</b>${streak>1?`, making ${streak} ${dir?'Ups':'Downs'} in a row`:''}.`;
+  $('pQ').innerHTML = `${lastTxt}<br>For <b>${winName(cur)}</b> (in progress), history says — <span class="mute">${head.label.toLowerCase()}, ${head.n.toLocaleString()} times:</span>`;
+  const pu = head.up/head.n, [lo, hi] = wilson(head.up, head.n);
+  $('pUp').textContent = pct(pu); $('pDn').textContent = pct(1-pu); $('pBar').style.width = (pu*100).toFixed(1)+'%';
+  const flip = lo <= 0.5 && hi >= 0.5;
+  $('pVerdict').className = 'verdict ' + (flip ? 'flip' : 'lean');
+  const bp = rows[0].up/rows[0].n, shift = (pu-bp)*100, vsBase = head===rows[0] ? '' : ` Across all windows in this period Up won ${pct(bp)}, so this pattern moves the odds by ${shift>=0?'+':''}${shift.toFixed(1)} points${Math.abs(shift) < 2 ? ', which is very little' : ''}.`;
+  $('pVerdict').textContent = (flip ? `Too close to call: the 95% range for Up is ${pct(lo)} to ${pct(hi)}, which includes 50%. History can't tell this apart from a coin flip.` : `History leans ${pu>0.5?'Up':'Down'}: the 95% range for Up is ${pct(lo)} to ${pct(hi)}, which doesn't include 50%.`) + vsBase + ' A lean in past data can disappear going forward.';
+  // scenarios for the next window
+  const sc = v => { const c = count(t=>R(t-900)===v); const s2 = count(t=>R(t-900)===v && etSlot(t)===nextSlot); return {c, s2}; };
+  const sU = sc(1), sD = sc(0);
+  $('pScenQ').textContent = `If ${winName(cur)} ends… then ${winName(cur+900)}:`;
+  const scen = (lab, s, cls) => `<div><span class="${cls}">ends ${lab}</span><br>next Up <b class="up">${pct(s.c.up/s.c.n)}</b> · Down <b class="dn">${pct(1-s.c.up/s.c.n)}</b><br><span class="mute" style="font-size:12px">${s.c.n.toLocaleString()} times; at ${slotName(nextSlot)} only: Up ${s.s2.n?pct(s.s2.up/s.s2.n):'–'} (${s.s2.n})</span></div>`;
+  $('pScen').innerHTML = scen('Up', sU, 'up') + scen('Down', sD, 'dn');
+  // table
+  $('pTable').innerHTML = rows.map(r=>{ const pu = r.up/r.n, [l,h] = wilson(r.up, r.n), f = l<=0.5 && h>=0.5;
+    return `<tr${r.hot?' style="background:var(--blue-bg)"':''}><td>${r.label}${r.hot?' <span class="pill2 lean">now</span>':''}</td><td class="num r">${r.n.toLocaleString()}</td><td class="num r up">${pct(pu)}</td><td class="num r dn">${pct(1-pu)}</td><td class="num r">${pct(l)}–${pct(h)}</td><td class="r"><span class="pill2 ${f?'':'lean'}">${f?'coin flip':(pu>0.5?'leans Up':'leans Down')}</span></td></tr>`; }).join('');
+  // time-of-day heat map
+  const bySlot = Array.from({length:96},()=>({n:0,up:0})); for(const t of T){ const s = etSlot(t); bySlot[s].n++; bySlot[s].up += R(t); }
+  const cell = (s) => { const b = bySlot[s], p = b.n ? b.up/b.n : 0.5, dv = Math.max(-1, Math.min(1, (p-0.5)/0.15)), col = dv>=0 ? `rgba(24,128,56,${0.15+0.75*dv})` : `rgba(217,48,37,${0.15+0.75*-dv})`; return `<i class="${s===curSlot?'now':''}" style="background:${b.n?col:'var(--s2)'}" title="${slotName(s)} ET: Up ${b.n?pct(p):'–'} of ${b.n} windows"></i>`; };
+  $('pHeat').innerHTML = Array.from({length:48},(_,i)=>cell(i)).join(''); $('pHeat2').innerHTML = Array.from({length:48},(_,i)=>cell(i+48)).join('');
+  $('pHeatNote').textContent = `green = more often Up, red = more often Down; outlined = now. Each slot has only about ${Math.round(T.length/96)} windows, so most colors are noise.`;
+  $('pProg').textContent = `${T.length.toLocaleString()} ${SYM} windows from the last ${P.days} days, updated ${etS.format(new Date(P.at))}. Up overall: ${pct(rows[0].up/rows[0].n)}.`;
+}
+
+$('pRun').onclick = load;
+$('pDays').onchange = e => { P.days = +e.target.value; store.set('bw_pred_days', P.days); if(P.have) render(); load(); };
+const _sw = switchSym; window.switchSym = switchSym = function(s){ _sw(s); P.have = null; $('pTable').innerHTML = '<tr><td colspan="6" class="empty">Loading…</td></tr>'; setTimeout(load, 500); };
+let lastWin = 0;
+setInterval(() => { const w = Math.floor(Date.now()/900000); if(w !== lastWin){ lastWin = w; if(P.have) setTimeout(load, 70000); } if(P.have) render(); }, 15000);
+setTimeout(load, 1500);
+})();
+</script>
+<script>
+/* ================= My trades v2: journal, performance, tilt guard, alerts, calibration ================= */
+(function(){
+const J = {trades: store.get('bw_journal', []), cfg: Object.assign({bankroll:200, limitPct:10, betPct:2, coolN:3, coolMin:15, lockUntil:0, lockedAfter:0}, store.get('bw_journal_cfg', {})), side:'up', armed:null};
+const save = () => store.set('bw_journal', J.trades), saveCfg = () => store.set('bw_journal_cfg', J.cfg);
+const $j = id => document.getElementById(id);
+const fee = (p, sh, nf) => nf ? 0 : 0.07*p*(1-p)*sh;
+const sign = v => (v>=0?'+':'−') + '$' + Math.abs(v).toFixed(2);
+const pctS = v => (v*100).toFixed(0)+'%';
+const dayKey = t => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(t));
+const etH = t => +new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(t));
+const winName = ts => `${etT.format(new Date(ts*1000))}–${etT.format(new Date((ts+900)*1000))}`;
+const maxBet = () => J.cfg.bankroll * J.cfg.betPct/100;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function ping(msg, hi){
+  toast(msg);
+  if(typeof alertsOn === 'undefined' || !alertsOn) return;
+  try{ const a = new AudioContext(); [0, 0.18].forEach((d,i)=>{ const o = a.createOscillator(), g = a.createGain(); o.frequency.value = hi ? (i?1320:990) : (i?330:440); g.gain.value = 0.07; o.connect(g); g.connect(a.destination); o.start(a.currentTime+d); o.stop(a.currentTime+d+0.15); }); }catch(e){}
+  try{ if('Notification' in window && Notification.permission==='granted') new Notification('The Big Wheal', {body:msg}); }catch(e){}
+}
+
+/* ---------- styles ---------- */
+const st = document.createElement('style');
+st.textContent = `.jr h3,.cal h3{margin:0;font-size:16px;font-weight:600}
+.jsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:900px){.jsum{grid-template-columns:repeat(2,1fr)}}
+.jsum div{background:var(--s2);border-radius:12px;padding:10px 12px}.jsum b{display:block;font:600 20px "Roboto Mono",monospace;margin-top:2px}.jsum small{color:var(--mute);font-size:12px}
+.jadd{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.jadd label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.jadd input,.jadd select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 9px;font:14px "Roboto Mono",monospace;width:110px}
+.jadd select{width:auto;font-family:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--mute);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer}
+.seg button.on.u{background:var(--up-bg);color:var(--up)}.seg button.on.d{background:var(--dn-bg);color:var(--dn)}
+.jwarn{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:500}
+.jwarn.red{display:block;background:var(--dn-bg);color:var(--dn)}.jwarn.amb{display:block;background:var(--s2);color:var(--amber);border:1px solid var(--amber)}
+.jhint{font-size:12.5px;color:var(--mute);margin-top:8px}
+.jdel{border:0;background:none;color:var(--faint);cursor:pointer;font-size:16px;line-height:1}.jdel:hover{color:var(--dn)}
+.jgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}@media(max-width:900px){.jgrid{grid-template-columns:1fr}}
+.jbox{border:1px solid var(--line);border-radius:14px;padding:14px}.jbox h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+#jEq{width:100%;height:190px;display:block}
+.jbd td,.jbd th{padding:5px 6px;font-size:12.5px}.jbd tr.g td{color:var(--mute);font-weight:600;padding-top:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.ql{display:flex;gap:8px;margin-top:10px}.ql button{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 10px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.ql button.u{color:var(--up)}.ql button.d{color:var(--dn)}.ql button:hover{background:var(--s2)}.ql button.lock{color:var(--amber);border-color:var(--amber)}
+.ql+small{display:block;margin-top:4px;color:var(--faint);font-size:11.5px;text-align:center}
+.calbar{position:relative;height:8px;background:var(--s2);border-radius:4px;min-width:90px}.calbar i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--blue)}.calbar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}`;
+document.head.appendChild(st);
+
+/* ---------- journal section ---------- */
+const sec = document.createElement('section'); sec.className = 'card jr'; sec.id = 'jrCard'; sec.style.marginTop = '16px';
+sec.innerHTML = `<div class="head"><h3>My trades <span class="mute" style="font-weight:400;font-size:13px">· journal, performance and bankroll guard, saved on this device</span></h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="jSet">Bankroll settings</button><button class="btn" id="jSyncBtn">Sync devices</button><button class="btn" id="jCsv">Export CSV</button></div></div>
+  <div id="jSync" style="display:none" class="jadd"><div style="flex-basis:100%;font-size:13px;color:var(--mute)">Your trades are saved separately on each device. To move them: tap <b>Copy my trades</b> on one device, send the code to yourself (AirDrop, Notes, iMessage), then paste it here on the other device and tap <b>Merge</b>. Trades are matched up, so merging twice never doubles them.</div><button class="btn" id="jCopy">Copy my trades</button><textarea id="jPaste" placeholder="Paste a sync code here" style="flex:1;min-width:200px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:8px;font:12px 'Roboto Mono',monospace"></textarea><button class="btn fill" id="jMerge">Merge</button></div>
+  <div class="jwarn" id="jWarn"></div>
+  <div class="jsum">
+    <div><small>Net profit / loss</small><b id="jNet">$0.00</b><small id="jRoi">after fees</small></div>
+    <div><small>Bankroll now</small><b id="jBankNow">–</b><small id="jBankSub"></small></div>
+    <div><small>Today</small><b id="jToday">$0.00</b><small id="jLimit"></small></div>
+    <div><small>Won</small><b id="jWin">–</b><small id="jWinN">no settled trades</small></div>
+    <div><small>Your edge</small><b id="jEdge">–</b><small id="jEdgeS">win rate minus average price paid</small></div>
+    <div><small>Average price paid</small><b id="jAvg">–</b><small>the win rate you need, before fees</small></div>
+    <div><small>Worst drop</small><b id="jDD">–</b><small id="jDDs">largest fall from a high point</small></div>
+    <div><small>Streak</small><b id="jStreak">–</b><small id="jPend">0 pending · $0.00 fees</small></div>
+  </div>
+  <div id="jCfg" style="display:none" class="jadd">
+    <label>Bankroll ($)<input id="jBank" type="number" min="1" step="1"></label>
+    <label>Daily loss limit (% of bankroll)<input id="jLim" type="number" min="1" max="100" step="1"></label>
+    <label>Max per bet (% of bankroll)<input id="jBet" type="number" min="0.5" max="25" step="0.5"></label>
+    <label>Cooldown after losses in a row<input id="jCoolN" type="number" min="2" max="10" step="1"></label>
+    <label>Cooldown length (min)<input id="jCoolM" type="number" min="5" max="120" step="5"></label>
+    <span class="jhint" style="flex-basis:100%;margin:0">Many traders cap each bet at 1–2% of their bankroll, stop for the day after losing 5–10%, and step away after a losing streak, so a bad run or a frustrated decision can't wipe them out.</span>
+  </div>
+  <div class="jadd">
+    <label>Side<span class="seg"><button class="u on" data-s="up">Up</button><button class="d" data-s="down">Down</button></span></label>
+    <label>Price paid (¢)<input id="jPx" type="number" min="1" max="99" step="0.1"></label>
+    <label>Amount ($)<input id="jAmt" type="number" min="0.01" step="0.01"></label>
+    <label>Window<select id="jWinSel"></select></label>
+    <label style="flex-direction:row;align-items:center;gap:6px;color:var(--mute)"><input id="jNoFee" type="checkbox" style="width:auto"> limit order (no fee)</label>
+    <button class="btn fill" id="jAdd">Log trade</button>
+    <div class="jhint" id="jHint" style="flex-basis:100%"></div>
+  </div>
+  <div class="jgrid">
+    <div class="jbox"><h4>Bankroll over time</h4><canvas id="jEq"></canvas><div class="jhint" id="jEqNote"></div></div>
+    <div class="jbox"><h4>Where you win and lose</h4><div class="scroll" style="max-height:260px"><table class="jbd"><thead><tr><th></th><th class="r">Trades</th><th class="r">Won</th><th class="r">Avg price</th><th class="r">Net</th></tr></thead><tbody id="jBd"></tbody></table></div><div class="jhint" id="jBdNote"></div></div>
+  </div>
+  <div class="scroll" style="margin-top:14px;max-height:360px"><table><thead><tr><th>Logged</th><th>Window</th><th>Side</th><th class="r">Price</th><th class="r">Amount</th><th class="r">Fee</th><th>Result</th><th class="r">P&amp;L</th><th></th></tr></thead><tbody id="jRows"></tbody></table></div>
+  <div class="mute" style="font-size:12px;margin-top:10px">Log a bet after you place it on Polymarket (or use the Log buttons under the live prices); this page never places trades. Trades settle automatically from Polymarket's official result about a minute after the window ends. Fees use the market's taker schedule (about 7% × p × (1 − p) per share); tick "limit order" if your order rested on the book and paid no fee.</div>`;
+(document.getElementById('predCard') || document.querySelector('.hero')).after(sec);
+
+/* ---------- calibration section ---------- */
+const cal = document.createElement('section'); cal.className = 'card cal'; cal.id = 'calCard'; cal.style.marginTop = '16px';
+cal.innerHTML = `<div class="head"><h3>Can you trust the numbers? <span class="mute" style="font-weight:400;font-size:13px">· when something says 70%, does it happen 70% of the time?</span></h3><button class="btn" id="calRun">Run look-back</button></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>When it said</th><th class="r">Model: times</th><th>Model: actually happened</th><th class="r">Market: times</th><th>Market: actually happened</th></tr></thead><tbody id="calRows"></tbody></table></div>
+  <div class="jhint" id="calNote">Run the look-back (in the Look back card or with the button here) to fill this in.</div>`;
+sec.after(cal);
+
+/* ---------- hero quick-log ---------- */
+const split = document.querySelector('.hero .split');
+if(split){ const q = document.createElement('div'); q.innerHTML = `<div class="ql"><button class="u" id="qlUp">Log Up</button><button class="d" id="qlDn">Log Down</button></div><small id="qlNote">logs your max bet at the current ask · after you buy on Polymarket</small>`; split.after(q); }
+
+/* ---------- guard state ---------- */
+function guard(){
+  const done = J.trades.filter(x=>x.res).sort((a,b)=>a.ts-b.ts||a.t-b.t);
+  const today = dayKey(Date.now()), tnet = done.filter(x=>dayKey(x.ts*1000)===today).reduce((a,x)=>a+x.pnl,0);
+  const limit = J.cfg.bankroll*J.cfg.limitPct/100;
+  let streak = 0; for(let i=done.length-1;i>=0 && done[i].res==='lost';i--) streak++;
+  const last = done[done.length-1];
+  if(streak >= J.cfg.coolN && last && J.cfg.lockedAfter !== last.id){ J.cfg.lockedAfter = last.id; J.cfg.lockUntil = Date.now() + J.cfg.coolMin*60000; saveCfg(); ping(`${streak} losses in a row. Cooldown for ${J.cfg.coolMin} minutes.`, false); }
+  const lockLeft = Math.max(0, J.cfg.lockUntil - Date.now());
+  return {tnet, limit, hitLimit: limit>0 && -tnet >= limit, lockLeft, streak};
+}
+
+/* ---------- logging ---------- */
+function prefill(force){
+  const [u, d] = MK.ids || [], b = J.side==='up' ? (u ? mkBest(u) : {}) : (d ? mkBest(d) : {});
+  if((force || !$j('jPx').value) && b.ask!=null) $j('jPx').value = (b.ask*100).toFixed(1);
+  if(!$j('jAmt').value) $j('jAmt').value = maxBet().toFixed(2);
+}
+function fillWindows(){
+  const cur = Math.floor(Date.now()/900000)*900, sel = $j('jWinSel'), keep = sel.value;
+  sel.innerHTML = [0,1,2,3,4].map(k => { const ts = cur - 900*k; return `<option value="${ts}">${k===0?'This window · ':''}${winName(ts)}</option>`; }).join('');
+  if(keep && [...sel.options].some(o=>o.value===keep)) sel.value = keep;
+}
+function hint(){
+  const p = +$j('jPx').value/100, a = +$j('jAmt').value, nf = $j('jNoFee').checked;
+  if(!(p>0 && p<1 && a>0)){ $j('jHint').textContent = `Max bet at your settings: $${maxBet().toFixed(2)}.`; return; }
+  const sh = a/p, f = fee(p, sh, nf), win = sh - a - f, be = (a+f)/sh;
+  $j('jHint').innerHTML = `${sh.toFixed(2)} shares. If it wins: <b class="up">${sign(win)}</b>. If it loses: <b class="dn">${sign(-a-f)}</b>. You need to win more than <b>${(be*100).toFixed(1)}%</b> of bets like this to come out ahead.${a > maxBet()+1e-9 ? ` <span class="dn">That's above your max bet of $${maxBet().toFixed(2)}.</span>` : ''}`;
+}
+// returns true if logged; asks for a second click when a guard rule is broken
+function logTrade(side, p, a, ts, nf, key){
+  if(!(p>0 && p<1)){ toast('Enter the price you paid, between 1¢ and 99¢.'); return false; }
+  if(!(a>0)){ toast('Enter the amount you bet.'); return false; }
+  if(!POLY[SYM]){ toast(`Polymarket has no 15-minute market for ${SYM}.`); return false; }
+  const g = guard(), why = [];
+  if(g.lockLeft) why.push(`you're in a cooldown for ${Math.ceil(g.lockLeft/60000)} more min`);
+  if(g.hitLimit) why.push('you hit your daily loss limit');
+  if(a > maxBet()+1e-9) why.push(`$${a.toFixed(2)} is over your max bet of $${maxBet().toFixed(2)}`);
+  if(why.length && J.armed !== key){ J.armed = key; setTimeout(()=>{ if(J.armed===key) J.armed = null; }, 6000); toast(`Heads up: ${why.join(', ')}. Click again within 6 seconds to log it anyway.`); return false; }
+  J.armed = null;
+  const sh = a/p;
+  J.trades.unshift({id:Date.now(), t:Date.now(), sym:SYM, slug:`${POLY[SYM]}-updown-15m-${ts}`, ts, side, p, amt:a, sh, fee:fee(p, sh, nf), res:null, pnl:null});
+  save(); paint(); settle();
+  toast(`Logged: ${side==='up'?'Up':'Down'} at ${(p*100).toFixed(1)}¢ for $${a.toFixed(2)}. Remove it with × in My trades if that's wrong.`);
+  return true;
+}
+function addFromForm(){
+  const ok = logTrade(J.side, +$j('jPx').value/100, +$j('jAmt').value, +$j('jWinSel').value, $j('jNoFee').checked, 'form');
+  if(ok){ $j('jAmt').value = ''; prefill(true); hint(); }
+}
+function quick(side){
+  const [u, d] = MK.ids || [], b = side==='up' ? (u ? mkBest(u) : {}) : (d ? mkBest(d) : {});
+  if(b.ask==null || !MK.ts){ toast('No live price yet for this window.'); return; }
+  logTrade(side, b.ask, maxBet(), MK.ts, false, 'q'+side);
+}
+
+/* ---------- settling ---------- */
+async function settle(){
+  let changed = false;
+  for(const x of J.trades){
+    if(x.res || Date.now() < (x.ts+960)*1000) continue;
+    try{ const ev = (await (await fetch(`https://gamma-api.polymarket.com/events?slug=${x.slug}`)).json())[0]; if(!ev || !ev.closed) continue;
+      const upWon = JSON.parse(ev.markets[0].outcomePrices).map(Number)[0] > 0.5;
+      const won = (x.side==='up') === upWon; x.res = won ? 'won' : 'lost'; x.pnl = won ? x.sh - x.amt - x.fee : -x.amt - x.fee; changed = true;
+      ping(`${x.sym} ${winName(x.ts)}: your ${x.side==='up'?'Up':'Down'} bet ${x.res} (${sign(x.pnl)}).`, won); }catch(e){}
+  }
+  if(changed){ save(); paint(); }
+}
+
+/* ---------- painting ---------- */
+let warnedDay = '', lastRows = '';
+function paint(){
+  const all = J.trades, done = all.filter(x=>x.res).sort((a,b)=>a.ts-b.ts||a.t-b.t), won = done.filter(x=>x.res==='won');
+  const net = done.reduce((a,x)=>a+x.pnl,0), staked = done.reduce((a,x)=>a+x.amt,0), fees = all.reduce((a,x)=>a+x.fee,0);
+  const g = guard(), today = dayKey(Date.now());
+  const avgP = arr => { const s = arr.reduce((a,x)=>a+x.amt,0); return s ? arr.reduce((a,x)=>a+x.p*x.amt,0)/s : null; };
+  const set = (id, txt, cls) => { const e = $j(id); e.textContent = txt; if(cls!==undefined) e.className = cls; };
+  set('jNet', sign(net), net>0?'up':net<0?'dn':'');
+  set('jRoi', staked ? `${(net/staked*100).toFixed(1)}% of $${staked.toFixed(2)} bet, after fees` : 'after fees');
+  set('jBankNow', '$'+(J.cfg.bankroll+net).toFixed(2)); set('jBankSub', `started at $${J.cfg.bankroll.toFixed(2)}`);
+  set('jToday', sign(g.tnet), g.tnet>0?'up':g.tnet<0?'dn':''); set('jLimit', `daily loss limit $${g.limit.toFixed(2)}`);
+  const wr = done.length ? won.length/done.length : null, ap = avgP(done);
+  set('jWin', wr==null ? '–' : pctS(wr)); set('jWinN', done.length ? `${won.length} of ${done.length} settled` : 'no settled trades');
+  const allAvg = avgP(all); set('jAvg', allAvg!=null ? (allAvg*100).toFixed(1)+'¢' : '–');
+  if(wr!=null && ap!=null){ const e = (wr-ap)*100; set('jEdge', `${e>=0?'+':'−'}${Math.abs(e).toFixed(1)} pts`, e>0?'up':e<0?'dn':''); set('jEdgeS', done.length < 30 ? `only ${done.length} trades: too few to tell skill from luck` : 'win rate minus average price paid'); }
+  else { set('jEdge','–',''); set('jEdgeS','win rate minus average price paid'); }
+  // drawdown
+  let bal = J.cfg.bankroll, peak = bal, dd = 0; const curve = [{t:null, v:bal}];
+  for(const x of done){ bal += x.pnl; peak = Math.max(peak, bal); dd = Math.max(dd, peak-bal); curve.push({t:x.ts, v:bal}); }
+  set('jDD', dd ? '−$'+dd.toFixed(2) : '–', dd ? 'dn' : ''); set('jDDs', dd ? `${(dd/peak*100).toFixed(1)}% of the high point` : 'largest fall from a high point');
+  let ws = 0, ls = 0; for(let i=done.length-1;i>=0;i--){ if(done[i].res==='won' && !ls) ws++; else if(done[i].res==='lost' && !ws) ls++; else break; }
+  set('jStreak', ws ? `${ws} won` : ls ? `${ls} lost` : '–', ws?'up':ls?'dn':'');
+  set('jPend', `${all.filter(x=>!x.res).length} pending · $${fees.toFixed(2)} fees`);
+  // warnings
+  const w = $j('jWarn');
+  if(g.hitLimit){ w.className = 'jwarn red'; w.textContent = `You're down ${sign(g.tnet).slice(1)} today, at or past your daily loss limit of $${g.limit.toFixed(2)}. This is the point you set to stop for the day.`; if(warnedDay !== today){ warnedDay = today; ping('Daily loss limit reached.', false); } }
+  else if(g.lockLeft){ w.className = 'jwarn amb'; w.textContent = `Cooldown: ${g.streak} losses in a row. Take a break for ${Math.ceil(g.lockLeft/60000)} more minutes before the next bet. Chasing losses is the most common way bankrolls disappear.`; }
+  else w.className = 'jwarn';
+  // quick-log buttons
+  const [u, d] = MK.ids || [], bu = u ? mkBest(u) : {}, bd = d ? mkBest(d) : {}, locked = g.lockLeft || g.hitLimit;
+  if($j('qlUp')){ $j('qlUp').textContent = `Log Up${bu.ask!=null?' '+Math.round(bu.ask*100)+'¢':''}`; $j('qlDn').textContent = `Log Down${bd.ask!=null?' '+Math.round(bd.ask*100)+'¢':''}`;
+    $j('qlUp').classList.toggle('lock', !!locked); $j('qlDn').classList.toggle('lock', !!locked);
+    $j('qlNote').textContent = g.hitLimit ? 'daily loss limit reached' : g.lockLeft ? `cooldown · ${Math.ceil(g.lockLeft/60000)} min left` : `logs $${maxBet().toFixed(2)} (your max bet) at the current ask, after you buy on Polymarket`; }
+  // rows
+  const rowsHtml = all.length ? all.slice(0,300).map(x=>`<tr><td class="num">${new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(x.t))}</td><td>${x.sym} ${winName(x.ts)}</td><td class="${x.side==='up'?'up':'dn'}">${x.side==='up'?'Up':'Down'}</td><td class="num r">${(x.p*100).toFixed(1)}¢</td><td class="num r">$${x.amt.toFixed(2)}</td><td class="num r">$${x.fee.toFixed(2)}</td><td class="${x.res==='won'?'up':x.res==='lost'?'dn':'mute'}">${x.res||'pending'}</td><td class="num r ${x.pnl>0?'up':x.pnl<0?'dn':''}">${x.pnl==null?'':sign(x.pnl)}</td><td><button class="jdel" data-id="${x.id}" title="Delete">×</button></td></tr>`).join('') : '<tr><td colspan="9" class="empty">No trades yet. Log one after you place it.</td></tr>';
+  if(rowsHtml !== lastRows){ lastRows = rowsHtml; $j('jRows').innerHTML = rowsHtml; }
+  paintBreakdown(done); drawEquity(curve);
+}
+function paintBreakdown(done){
+  const groups = [
+    ['Side', [['Up', x=>x.side==='up'], ['Down', x=>x.side==='down']]],
+    ['Price paid', [['Under 35¢', x=>x.p<0.35], ['35–50¢', x=>x.p>=0.35&&x.p<0.5], ['50–65¢', x=>x.p>=0.5&&x.p<0.65], ['65–80¢', x=>x.p>=0.65&&x.p<0.8], ['80¢ and up', x=>x.p>=0.8]]],
+    ['When in the window', [['Minutes 0–5', x=>(x.t/1000-x.ts)<300], ['Minutes 5–10', x=>(x.t/1000-x.ts)>=300&&(x.t/1000-x.ts)<600], ['Minutes 10–15', x=>(x.t/1000-x.ts)>=600]]],
+    ['Time of day (ET)', [['Night 12–6 AM', x=>etH(x.ts*1000)<6], ['Morning 6–12', x=>etH(x.ts*1000)>=6&&etH(x.ts*1000)<12], ['Afternoon 12–6 PM', x=>etH(x.ts*1000)>=12&&etH(x.ts*1000)<18], ['Evening 6 PM–12', x=>etH(x.ts*1000)>=18]]],
+    ['Coin', (()=>{ const c = [...new Set(done.map(x=>x.sym))]; return c.length>1 ? c.map(s=>[s, x=>x.sym===s]) : []; })()]
+  ];
+  let best = null, worst = null, html = '';
+  for(const [gname, rows] of groups){
+    const body = rows.map(([lab, f]) => { const a = done.filter(f); if(!a.length) return ''; const w = a.filter(x=>x.res==='won').length, n = a.reduce((s,x)=>s+x.pnl,0), s = a.reduce((q,x)=>q+x.amt,0), ap = a.reduce((q,x)=>q+x.p*x.amt,0)/s;
+      if(a.length>=5){ if(!best||n>best.n) best = {lab, n, g:gname}; if(!worst||n<worst.n) worst = {lab, n, g:gname}; }
+      return `<tr><td>${lab}</td><td class="num r">${a.length}</td><td class="num r">${pctS(w/a.length)}</td><td class="num r">${(ap*100).toFixed(0)}¢</td><td class="num r ${n>0?'up':n<0?'dn':''}">${sign(n)}</td></tr>`; }).join('');
+    if(body) html += `<tr class="g"><td colspan="5">${gname}</td></tr>` + body;
+  }
+  $j('jBd').innerHTML = html || '<tr><td colspan="5" class="empty">Settled trades will be broken down here.</td></tr>';
+  const parts = []; if(best && best.n>0) parts.push(`Making money: <b class="up">${best.lab}</b> (${sign(best.n)}).`); if(worst && worst.n<0) parts.push(`Losing the most: <b class="dn">${worst.lab}</b> (${sign(worst.n)}).`);
+  $j('jBdNote').innerHTML = parts.length ? parts.join(' ') + ' Only groups with 5+ trades count; small samples swing a lot.' : done.length ? 'Groups need at least 5 settled trades before they\'re compared.' : '';
+}
+function drawEquity(curve){
+  const c = $j('jEq'), dpr = window.devicePixelRatio||1, W = c.clientWidth, H = c.clientHeight; if(!W) return;
+  c.width = W*dpr; c.height = H*dpr; const x = c.getContext('2d'); x.scale(dpr,dpr); x.clearRect(0,0,W,H);
+  const L = 54, R = 8, T = 10, B = 18, vs = curve.map(p=>p.v), start = J.cfg.bankroll;
+  let lo = Math.min(...vs, start), hi = Math.max(...vs, start); if(hi-lo < 1){ hi += 1; lo -= 1; } const pad = (hi-lo)*0.1; lo -= pad; hi += pad;
+  const X = i => L + (curve.length>1 ? i/(curve.length-1) : 0.5)*(W-L-R), Y = v => T + (hi-v)/(hi-lo)*(H-T-B);
+  x.font = '11px "Roboto Mono",monospace'; x.fillStyle = css('--mute'); x.strokeStyle = css('--line'); x.lineWidth = 1;
+  for(let k=0;k<=3;k++){ const v = lo + (hi-lo)*k/3, y = Y(v); x.beginPath(); x.moveTo(L,y); x.lineTo(W-R,y); x.stroke(); x.fillText('$'+v.toFixed(v>=1000?0:2), 2, y+4); }
+  x.setLineDash([4,4]); x.strokeStyle = css('--faint'); x.beginPath(); x.moveTo(L,Y(start)); x.lineTo(W-R,Y(start)); x.stroke(); x.setLineDash([]);
+  if(curve.length < 2){ x.fillStyle = css('--mute'); x.fillText('Your bankroll line appears after the first trade settles.', L+8, Y(start)-8); $j('jEqNote').textContent = ''; return; }
+  const endV = vs[vs.length-1], col = endV >= start ? css('--up') : css('--dn');
+  const gr = x.createLinearGradient(0,T,0,H-B); gr.addColorStop(0, col+'55'); gr.addColorStop(1, col+'00');
+  x.beginPath(); curve.forEach((p,i)=> i ? x.lineTo(X(i),Y(p.v)) : x.moveTo(X(i),Y(p.v))); x.lineTo(X(curve.length-1), H-B); x.lineTo(X(0), H-B); x.closePath(); x.fillStyle = gr; x.fill();
+  x.beginPath(); curve.forEach((p,i)=> i ? x.lineTo(X(i),Y(p.v)) : x.moveTo(X(i),Y(p.v))); x.strokeStyle = col; x.lineWidth = 2; x.stroke();
+  x.beginPath(); x.arc(X(curve.length-1), Y(endV), 3.5, 0, 7); x.fillStyle = col; x.fill();
+  $j('jEqNote').textContent = `${curve.length-1} settled trades. Dashed line is your starting bankroll.`;
+}
+
+/* ---------- calibration ---------- */
+let calRef = null;
+function paintCal(){
+  const bt = SIG.bt && SIG.bt.rows && SIG.bt.sym===SYM ? SIG.bt : null;
+  if(bt === calRef) return; calRef = bt;
+  if(!bt){ $j('calRows').innerHTML = '<tr><td colspan="5" class="empty">No look-back for this coin yet.</td></tr>'; $j('calNote').textContent = 'Run the look-back to fill this in.'; return; }
+  const bins = [[0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.01]];
+  const one = (k, lo, hi) => { const a = bt.rows.filter(r=>{ const c = Math.max(r[k], 1-r[k]); return c>=lo && c<hi; }); if(!a.length) return {n:0}; const hit = a.filter(r=>(r[k]>=0.5)===r.upWon).length; const said = a.reduce((s,r)=>s+Math.max(r[k],1-r[k]),0)/a.length; return {n:a.length, act:hit/a.length, said}; };
+  const cell = o => o.n ? `<td class="num r">${o.n}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="calbar"><i style="width:${(o.act*100).toFixed(0)}%"></i><b style="left:${(o.said*100).toFixed(0)}%"></b></div><span class="num ${o.n>=10 ? (o.act < o.said-0.1 ? 'dn' : o.act > o.said+0.1 ? 'up' : '') : 'mute'}">${pctS(o.act)}</span></div></td>` : '<td class="num r mute">0</td><td class="mute">–</td>';
+  let mErr = 0, kErr = 0, mN = 0, kN = 0;
+  $j('calRows').innerHTML = bins.map(([lo,hi]) => { const m = one('p',lo,hi), k = one('mkt',lo,hi); if(m.n){ mErr += m.n*Math.abs(m.act-m.said); mN += m.n; } if(k.n){ kErr += k.n*Math.abs(k.act-k.said); kN += k.n; } return `<tr><td>${Math.round(lo*100)}–${Math.min(99,Math.round(hi*100)-1)}% sure</td>${cell(m)}${cell(k)}</tr>`; }).join('');
+  const me = mN ? mErr/mN : null, ke = kN ? kErr/kN : null;
+  $j('calNote').innerHTML = `From the last ${bt.n} ${bt.sym} windows. The bar is how often the favored side actually won; the tick is how sure it claimed to be. ${me!=null && ke!=null ? `On average the model's confidence was off by <b>${(me*100).toFixed(1)} pts</b> and the market's by <b>${(ke*100).toFixed(1)} pts</b>, so ${me < ke ? 'the model\'s percentages were the more honest ones in this sample' : 'the market\'s prices were the more honest ones in this sample'}.` : ''} Rows with under 10 windows are greyed: too few to judge.`;
+}
+
+/* ---------- signal alerts ---------- */
+let seenSig = new Set(SIG.log.map(x=>x.slug));
+function watchSignals(){ for(const x of SIG.log){ if(seenSig.has(x.slug)) continue; seenSig.add(x.slug); ping(`${x.sym}: model says ${x.sig==='BUY UP'?'Buy Up':'Buy Down'} at ${Math.round(x.ask*100)}¢ (${Math.round((x.sig==='BUY UP'?x.p:1-x.p)*100)}% by its math). Not advice.`, true); } }
+
+/* ---------- wiring ---------- */
+sec.querySelector('.seg').onclick = e => { const b = e.target.closest('button'); if(!b) return; J.side = b.dataset.s; sec.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on', x===b)); prefill(true); hint(); };
+['jPx','jAmt','jNoFee','jWinSel'].forEach(id => $j(id).addEventListener('input', hint));
+$j('jAdd').onclick = addFromForm;
+if($j('qlUp')){ $j('qlUp').onclick = () => quick('up'); $j('qlDn').onclick = () => quick('down'); }
+$j('jSet').onclick = () => { const c = $j('jCfg'); c.style.display = c.style.display==='none' ? 'flex' : 'none'; };
+$j('calRun').onclick = () => { const b = document.getElementById('btRun'); if(b){ b.click(); toast('Look-back running. This table fills in when it finishes.'); } };
+[['jBank','bankroll'],['jLim','limitPct'],['jBet','betPct'],['jCoolN','coolN'],['jCoolM','coolMin']].forEach(([id,k]) => { $j(id).value = J.cfg[k]; $j(id).addEventListener('change', e => { const v = +e.target.value; if(v>0){ J.cfg[k] = v; saveCfg(); paint(); hint(); } }); });
+$j('jRows').onclick = e => { const b = e.target.closest('.jdel'); if(!b) return; const x = J.trades.find(t=>t.id==b.dataset.id); if(!x) return;
+  if(b.dataset.armed){ J.trades = J.trades.filter(t=>t!==x); save(); paint(); } else { b.dataset.armed = '1'; b.textContent = 'delete?'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent = '×'; } }, 3000); } };
+$j('jCsv').onclick = () => {
+  const rows = [['logged_et','coin','window_start_et','side','price','amount_usd','shares','fee_usd','result','pnl_usd']].concat(J.trades.map(x=>[new Date(x.t).toLocaleString('en-US',{timeZone:'America/New_York'}), x.sym, new Date(x.ts*1000).toLocaleString('en-US',{timeZone:'America/New_York'}), x.side, x.p.toFixed(3), x.amt.toFixed(2), x.sh.toFixed(4), x.fee.toFixed(4), x.res||'pending', x.pnl==null?'':x.pnl.toFixed(2)]));
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'big-wheal-trades.csv'; document.body.appendChild(a); a.click(); a.remove();
+};
+window.addEventListener('resize', () => paint());
+if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => paint());
+const enc = o => 'BW1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec = t => { t = t.trim().replace(/\s+/g,''); if(!t.startsWith('BW1:')) throw new Error('not a Big Wheal sync code'); return JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))); };
+$j('jSyncBtn').onclick = () => { const c = $j('jSync'); c.style.display = c.style.display==='none' ? 'flex' : 'none'; };
+$j('jCopy').onclick = async () => { const code = enc({v:1, trades:J.trades, cfg:J.cfg});
+  try{ await navigator.clipboard.writeText(code); toast(`Copied ${J.trades.length} trades. Paste the code on your other device.`); }
+  catch(e){ $j('jPaste').value = code; $j('jPaste').select(); toast('Copy blocked by the browser. The code is in the box: select it and copy.'); } };
+$j('jMerge').onclick = () => { let d; try{ d = dec($j('jPaste').value); }catch(e){ toast('That code didn\'t work: ' + e.message + '.'); return; }
+  const byId = new Map(J.trades.map(x=>[x.id, x])); let added = 0, updated = 0;
+  for(const x of (d.trades||[])){ const cur = byId.get(x.id); if(!cur){ byId.set(x.id, x); added++; } else if(!cur.res && x.res){ byId.set(x.id, x); updated++; } }
+  J.trades = [...byId.values()].sort((a,b)=>b.t-a.t);
+  if(d.cfg){ for(const k of ['bankroll','limitPct','betPct','coolN','coolMin']) if(d.cfg[k]) J.cfg[k] = d.cfg[k]; J.cfg.lockUntil = Math.max(J.cfg.lockUntil||0, d.cfg.lockUntil||0); saveCfg(); [['jBank','bankroll'],['jLim','limitPct'],['jBet','betPct'],['jCoolN','coolN'],['jCoolM','coolMin']].forEach(([id,k])=>$j(id).value = J.cfg[k]); }
+  save(); lastRows = ''; paint(); settle(); $j('jPaste').value = '';
+  toast(`Merged: ${added} new trade${added===1?'':'s'}${updated ? `, ${updated} updated` : ''}. Settings copied too.`); };
+window.BWJ = {log: logTrade, J};
+fillWindows(); prefill(); hint(); paint(); paintCal(); settle();
+setInterval(()=>{ fillWindows(); prefill(); hint(); }, 5000);
+setInterval(()=>{ paint(); paintCal(); watchSignals(); }, 2000);
+setInterval(settle, 30000);
+})();
+</script>
+</body>
+</html>
