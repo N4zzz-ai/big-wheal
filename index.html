@@ -1173,7 +1173,8 @@ function notify(msg, sev){
 
 /* ---------- shared readings ---------- */
 function closes(n){ const now = minute(Date.now()), out = []; for(let i=n;i>=1;i--){ const c = S.candles.get(now - i*60000); if(c && c.c!=null) out.push(c); } return out; }
-function bookTilt(){ const b = S.book; if(!b || !b.bids || !b.asks) return null; const bd = b.bids.slice(0,5).reduce((a,x)=>a+x[0]*x[1],0), ad = b.asks.slice(0,5).reduce((a,x)=>a+x[0]*x[1],0); return bd+ad>0 ? bd/(bd+ad) : null; }
+const BK = {v:null, sym:null};
+function bookTilt(){ const b = S.book; if(BK.sym!==SYM){ BK.sym = SYM; BK.v = null; } if(!b || !b.bids || !b.asks) return BK.v; const bd = b.bids.slice(0,5).reduce((a,x)=>a+x[0]*x[1],0), ad = b.asks.slice(0,5).reduce((a,x)=>a+x[0]*x[1],0); if(bd+ad<=0) return BK.v; const raw = bd/(bd+ad); BK.v = BK.v==null ? raw : BK.v*0.9 + raw*0.1; return BK.v; }
 function history(){
   if(!MK.ts) return null; const out = store.get('bw_out_'+SYM, {}), last = out[MK.ts-900]; if(last===undefined) return null;
   let n = 0, up = 0; const ks = Object.keys(out).map(Number);
@@ -1199,7 +1200,7 @@ function scout(){
   // 3 order flow
   votes.push({v: S.call==='BUYERS'?1:S.call==='SELLERS'?-1:0, t:'Who\'s trading faster', e: S.call==='BUYERS'?'buyers':S.call==='SELLERS'?'sellers':'even'});
   // 4 exchange order book
-  const tilt = bookTilt(); votes.push({v: tilt==null?0:tilt>0.6?1:tilt<0.4?-1:0, t:'Exchange order book', e: tilt==null ? 'no book' : `${pct(tilt)} bids`});
+  const tilt = bookTilt(); votes.push({v: tilt==null?0:tilt>0.6?1:tilt<0.4?-1:0, t:'Exchange order book (10s avg)', e: tilt==null ? 'no book' : `${pct(tilt)} bids`});
   // 5 Polymarket crowd
   votes.push({v: c.pu==null?0:c.pu>0.6?1:c.pu<0.4?-1:0, t:'Polymarket crowd', e: c.pu==null ? '–' : `Up ${cents(c.pu)}`});
   // 6 history
