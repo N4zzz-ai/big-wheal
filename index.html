@@ -554,7 +554,7 @@ function tickMarketAndSignal(){
   $('sgZ').textContent = r.z!=null ? (r.z>=0?'+':'')+r.z.toFixed(2) : '–';
   if(r.sig!=='WAIT' && MK.ts && !SIG.log.find(x=>x.slug===MK.slug)){ SIG.log.unshift({slug:MK.slug, sym:SYM, ts:MK.ts, t:now, sig:r.sig, ask:r.sig==='BUY UP'?bu.ask:bd.ask, p:r.p, res:null}); store.set('bw_sig_log', SIG.log.slice(0,200)); paintSigHist(); }
   const bt = SIG.bt && SIG.bt.sym===SYM ? SIG.bt : null, liveDone = SIG.log.filter(x=>x.sym===SYM && x.res!=null), liveWon = liveDone.filter(x=>x.res==='won').length;
-  $('sigBack').innerHTML = [bt ? `Look-back: won <b>${bt.won} of ${bt.sig}</b> signals, <b class="${bt.net>=0?'up':'dn'}">${bt.net>=0?'+':'−'}$${Math.abs(bt.net).toFixed(2)}</b> per $1.` : 'Run the look-back to see its record.', liveDone.length ? `Live: won <b>${liveWon} of ${liveDone.length}</b>.` : ''].join(' ');
+  $('sigBack').innerHTML = [bt ? `Look-back: <b class="up">${bt.won} won</b> · <b class="dn">${bt.sig-bt.won} lost</b> of ${bt.sig} signals, <b class="${bt.net>=0?'up':'dn'}">${bt.net>=0?'+':'−'}$${Math.abs(bt.net).toFixed(2)}</b> per $1.` : 'Look-back loading…', liveDone.length ? `Live: <b class="up">${liveWon} won</b> · <b class="dn">${liveDone.length-liveWon} lost</b>.` : 'Live: no settled signals yet.'].join(' ');
 }
 async function scoreLog(){
   let changed = false;
@@ -606,7 +606,7 @@ async function runBacktest(){
     rows.sort((a,b)=>b.ts-a.ts);
     const ok = rows.filter(r=>!r.skip), fired = ok.filter(r=>r.sig!=='WAIT'), won = fired.filter(r=>(r.sig==='BUY UP')===r.upWon), net = fired.reduce((a,r)=>a+r.pl,0);
     const acc = k => ok.filter(r=>(r[k]>=0.5)===r.upWon).length/ok.length, brier = k => ok.reduce((a,r)=>a+(r[k]-(r.upWon?1:0))**2,0)/ok.length;
-    SIG.bt = {sym, n:ok.length, sig:fired.length, won:won.length, net, rows:ok};
+    SIG.bt = {sym, n:ok.length, sig:fired.length, won:won.length, net, rows:ok, at:Date.now()}; store.set('bw_bt_'+sym, SIG.bt);
     const pct = v => Math.round(v*100)+'%';
     $('btSum').innerHTML = `<div class="stat"><small>Windows</small><div class="v num">${ok.length}</div></div>
       <div class="stat"><small>Said Buy</small><div class="v num">${fired.length}</div><small>${fired.filter(r=>r.sig==='BUY UP').length} Up · ${fired.filter(r=>r.sig==='BUY DOWN').length} Down</small></div>
@@ -636,12 +636,15 @@ $('tabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; 
 function switchSym(s){
   for(const w of (S?.sockets||[])) try{ w.close(); }catch(e){}
   SYM = s; try{ history.replaceState(null, '', location.pathname + '?s=' + s); }catch(e){}
-  resetState(); SIG.bt = null;
+  resetState(); SIG.bt = store.get('bw_bt_'+s, null); clearTimeout(SIG.autoBt);
   $('fills').innerHTML = `<tr><td colspan="5" class="empty">Waiting for a trade of ${usd(BIG[SYM])} or more…</td></tr>`; $('book').innerHTML = '';
   $('btSum').querySelectorAll('.v').forEach(v=>v.textContent='–'); $('btNote').textContent = ''; $('btProg').textContent = `Replay the signal on ${s}'s past windows with Polymarket's real results.`;
   $('btRows').innerHTML = '<tr><td colspan="7" class="empty">Run the look-back to see each window.</td></tr>';
   document.title = `${s} · Big Wheal Flow`;
   drawChips(); startFeeds(); seedHistory(); mkStart(); paintSigHist(); paintCalls();
+  if(SIG.bt){ const b = SIG.bt; $('btProg').textContent = `Last look-back (${etT.format(new Date(b.at||Date.now()))}): won ${b.won} of ${b.sig} signals. Refreshing…`; }
+  // run the look-back automatically so the win/loss record is always filled in (refresh if older than 30 min)
+  if(POLY[s] && (!SIG.bt || Date.now() - (SIG.bt.at||0) > 1800000 || !$('btRows').querySelector('td:not(.empty)'))) SIG.autoBt = setTimeout(()=>{ if(SYM===s) runBacktest(); }, 4000);
 }
 paintAlert();
 switchSym(SYM);
