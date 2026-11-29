@@ -636,7 +636,7 @@ $('tabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; 
 
 function switchSym(s){
   for(const w of (S?.sockets||[])) try{ w.close(); }catch(e){}
-  SYM = s; try{ history.replaceState(null, '', location.pathname + '?s=' + s); }catch(e){}
+  SYM = s; try{ history.replaceState(null, '', location.pathname + '?s=' + s + location.hash); }catch(e){}
   resetState(); SIG.bt = store.get('bw_bt_'+s, null); clearTimeout(SIG.autoBt);
   $('fills').innerHTML = `<tr><td colspan="5" class="empty">Waiting for a trade of ${usd(BIG[SYM])} or more…</td></tr>`; $('book').innerHTML = '';
   $('btSum').querySelectorAll('.v').forEach(v=>v.textContent='–'); $('btNote').textContent = ''; $('btProg').textContent = `Replay the signal on ${s}'s past windows with Polymarket's real results.`;
