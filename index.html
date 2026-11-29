@@ -1184,8 +1184,9 @@ function history(){
 function polyDepth(){ let s = 0; for(const id of (MK.ids||[])){ const B = MK.book[id]; if(!B) continue; const bb = mkBest(id); for(const [p,q] of B.bids) if(bb.bid!=null && p >= bb.bid-0.1) s += p*q; for(const [p,q] of B.asks) if(bb.ask!=null && p <= bb.ask+0.1) s += p*q; } return s; }
 
 /* ---------- Scout ---------- */
+window.AG = window.AG || {};
 function scout(){
-  const c = SIG.cur, V = $a('scV'), L = $a('scL');
+  const c = SIG.cur, V = $a('scV'), L = $a('scL'); AG.scout = null;
   if(!POLY[SYM]){ V.className = 'averd'; V.innerHTML = `Wait<small>Polymarket has no 15-minute market for ${SYM}.</small>`; L.innerHTML = ''; return; }
   if(!c || !MK.ts){ V.className = 'averd'; V.innerHTML = 'Warming up…<small>Waiting for live prices.</small>'; return; }
   const minsIn = (Date.now()-MK.ts*1000)/60000, minsLeft = c.left/60000, votes = [];
@@ -1218,6 +1219,7 @@ function scout(){
   V.className = 'averd ' + cls; V.innerHTML = `${verdict}<small>${why}</small>`;
   const bt = SIG.bt && SIG.bt.sym===SYM ? SIG.bt : null;
   $a('scN').textContent = bt ? `For reference, the model's look-back on ${SYM}: ${bt.won} won, ${bt.sig-bt.won} lost.` : '';
+  AG.scout = {verdict, why, up, dn, net, p:pM, edgeU, edgeD, slug:MK.slug, ts:MK.ts, sym:SYM, at:Date.now()};
   if(verdict !== 'Wait' && Scout.last !== MK.slug + verdict){ Scout.last = MK.slug + verdict; notify(`Scout: ${verdict} on ${SYM} (${Math.max(up,dn)} of 6 signals agree). Not advice.`, 'info'); }
 }
 const Scout = {last:''};
@@ -1254,6 +1256,7 @@ function closer(){
   }
 }
 const Closer = {last:''};
+AG.judge = judge;
 
 /* ---------- Sentinel ---------- */
 const W = {px:[], pu:[], depth:[], seenFill:0, cool:{}, feed: store.get('bw_alerts', []), sym:null, gapSign:0, quietSince:0};
@@ -1308,6 +1311,202 @@ function sentinel(){
 
 paintFeed();
 setInterval(()=>{ try{ scout(); }catch(e){ console.warn('scout', e); } try{ closer(); }catch(e){ console.warn('closer', e); } try{ sentinel(); }catch(e){ console.warn('sentinel', e); } }, 1000);
+})();
+</script>
+<script>
+/* ================= Practice page: Apex, the paper-money trading agent ================= */
+(function(){
+const START = 500, LOAN = 500;
+const PP = Object.assign({cash:START, trades:[], loans:[], curve:[], on:true, risk:'normal', created:Date.now()}, store.get('bw_paper', {}));
+const save = () => store.set('bw_paper', PP);
+const $p = id => document.getElementById(id);
+const m2 = v => (v<0?'−':'') + '$' + Math.abs(v).toFixed(2);
+const sg = v => (v>=0?'+':'−') + '$' + Math.abs(v).toFixed(2);
+const cents = v => (v*100).toFixed(1) + '¢';
+const fee = (p, sh) => 0.07*p*(1-p)*sh;
+const RISK = {careful:{div:8, cap:0.02, name:'Careful'}, normal:{div:4, cap:0.05, name:'Normal'}, bold:{div:2, cap:0.10, name:'Bold'}};
+const winName = ts => `${etT.format(new Date(ts*1000))}–${etT.format(new Date((ts+900)*1000))}`;
+const owed = () => PP.loans.reduce((a,l)=>a+l.amount,0);
+const openTrades = () => PP.trades.filter(t=>t.status==='open');
+const openValue = () => openTrades().reduce((a,t)=>{ const [u,d] = (t.sym===SYM && t.ts===MK.ts) ? MK.ids : []; const b = t.side==='up' ? (u?mkBest(u):{}) : (d?mkBest(d):{}); return a + (b.bid!=null ? t.sh*b.bid : t.stake); }, 0);
+const equity = () => PP.cash + openValue();
+const point = () => { PP.curve.push({t:Date.now(), eq:+equity().toFixed(2), owed:START+owed()}); if(PP.curve.length > 2000) PP.curve.splice(0, PP.curve.length-2000); };
+if(!PP.curve.length) point();
+
+/* ---------- styles ---------- */
+const st = document.createElement('style');
+st.textContent = `.vnav{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.vnav a{padding:6px 14px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap}
+.vnav a.on{background:var(--blue-bg);color:var(--blue)}
+@media(max-width:640px){.vnav{order:2}}
+#practice .pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:1000px){#practice .pg{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){#practice .pg{grid-template-columns:repeat(2,1fr)}}
+#practice .pg div{background:var(--s2);border-radius:12px;padding:10px 12px}#practice .pg b{display:block;font:600 20px "Roboto Mono",monospace;margin-top:2px}#practice .pg small{color:var(--mute);font-size:12px}
+.apx{display:flex;gap:14px;align-items:flex-start}.apx .aav{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;background:linear-gradient(135deg,#1a73e8,#a142f4);flex:none}
+.apx h2{margin:0;font-size:20px}.apx p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+.pctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pctl select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px}
+.pstat{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--s2);font-size:14px;line-height:1.5}
+.pstat.on{border-left:4px solid var(--up)}.pstat.off{border-left:4px solid var(--faint)}
+#pEq{width:100%;height:220px;display:block}
+.ploan td{color:var(--amber)}`;
+document.head.appendChild(st);
+
+/* ---------- nav ---------- */
+const nav = document.createElement('div'); nav.className = 'vnav'; nav.innerHTML = '<a href="#" data-v="live" class="on">Live</a><a href="#practice" data-v="practice">Practice</a>';
+document.querySelector('.bar-in .logo').after(nav);
+const liveMain = document.querySelector('main');
+const page = document.createElement('main'); page.id = 'practice'; page.style.display = 'none';
+page.innerHTML = `
+<section class="card">
+  <div class="apx"><div class="aav">A</div><div style="flex:1">
+    <h2>Practice · AI paper money</h2>
+    <p><b>Apex</b> trades Polymarket's 15-minute Up/Down markets with <b>fake money</b>. It started with $${START}. Its goal: make as much as it can. It buys when Scout finds an edge, sells early when Closer says so, and otherwise holds until Polymarket's official result. When it runs out of money it borrows $${LOAN}, and every loan is written down below.</p>
+    <div class="pctl"><button class="btn fill" id="pOn"></button>
+      <label class="mute" style="font-size:13px">Bet size <select id="pRisk"><option value="careful">Careful · up to 2%</option><option value="normal">Normal · up to 5%</option><option value="bold">Bold · up to 10%</option></select></label>
+      <button class="btn" id="pReset">Start over</button></div>
+  </div></div>
+  <div class="pstat" id="pStat">Starting…</div>
+  <div class="pg">
+    <div><small>Cash</small><b id="pCash">–</b><small id="pCashS"></small></div>
+    <div><small>Worth now</small><b id="pEqv">–</b><small>cash + open trade</small></div>
+    <div><small>Profit / loss</small><b id="pPl">–</b><small id="pPlS">after loans</small></div>
+    <div><small>Record</small><b id="pRec">–</b><small id="pRecS"></small></div>
+    <div><small>Fees paid</small><b id="pFee">–</b><small id="pFeeS"></small></div>
+    <div><small>Lent money</small><b id="pLent" style="color:var(--amber)">$0.00</b><small id="pLentS">no loans</small></div>
+  </div>
+</section>
+<section class="card" style="margin-top:16px"><div class="head"><h3 style="margin:0;font-size:16px;font-weight:600">Apex's money over time</h3></div><canvas id="pEq" style="margin-top:10px"></canvas><div class="jhint" id="pEqN" style="font-size:12.5px;color:var(--mute);margin-top:6px"></div></section>
+<section class="card" style="margin-top:16px"><div class="head"><h3 style="margin:0;font-size:16px;font-weight:600">Apex's trades</h3></div>
+  <div class="scroll" style="margin-top:10px;max-height:420px"><table><thead><tr><th>Time</th><th>Window</th><th>Side</th><th class="r">Bought at</th><th class="r">Stake</th><th class="r">Fee</th><th>Result</th><th class="r">P&amp;L</th><th>Why</th></tr></thead><tbody id="pRows"></tbody></table></div></section>
+<section class="card" style="margin-top:16px"><div class="head"><h3 style="margin:0;font-size:16px;font-weight:600">Lent money <span class="mute" style="font-weight:400;font-size:13px">· every loan Apex took</span></h3></div>
+  <div class="scroll" style="margin-top:10px"><table class="ploan"><thead><tr><th>#</th><th>When</th><th class="r">Lent</th><th class="r">Cash before</th><th class="r">Total owed</th><th>Why</th></tr></thead><tbody id="pLoans"></tbody></table></div>
+  <div class="mute" style="font-size:12px;margin-top:10px">All money on this page is fake. Apex trades only while this site is open on this device; trades still open when you close it settle from Polymarket's official result next time you open it. Fills use the live best price plus Polymarket's taker fee, but real orders could fill worse.</div></section>`;
+liveMain.after(page);
+function show(v){
+  const prac = v==='practice'; liveMain.style.display = prac ? 'none' : ''; page.style.display = prac ? '' : 'none';
+  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on', a.dataset.v===v));
+  document.title = prac ? 'Practice · Big Wheal' : `${SYM} · Big Wheal Flow`;
+  if(prac){ paint(true); setTimeout(()=>window.dispatchEvent(new Event('resize')), 50); } else setTimeout(()=>window.dispatchEvent(new Event('resize')), 50);
+}
+nav.onclick = e => { const a = e.target.closest('a'); if(!a) return; e.preventDefault(); try{ history.replaceState(null, '', location.pathname + location.search + (a.dataset.v==='practice' ? '#practice' : '')); }catch(x){} show(a.dataset.v); };
+window.addEventListener('hashchange', () => show(location.hash==='#practice' ? 'practice' : 'live'));
+
+/* ---------- trading ---------- */
+let dirty = true;
+function log(msg){ PP.last = msg; dirty = true; }
+function loanIfBroke(){
+  if(PP.cash >= 1 || openTrades().length) return;
+  const before = PP.cash; PP.cash += LOAN;
+  PP.loans.push({n:PP.loans.length+1, t:Date.now(), amount:LOAN, before, total:owed()+LOAN, why: before <= 0.005 ? 'Ran out of paper money' : `Only ${m2(before)} left, below the $1 minimum bet`});
+  point(); save(); dirty = true; toast(`Apex borrowed $${LOAN} (loan #${PP.loans.length}). Total lent: $${owed().toFixed(0)}.`);
+}
+function enter(){
+  const sc = window.AG && AG.scout, c = SIG.cur;
+  if(!PP.on || !POLY[SYM] || !sc || !c || !MK.ts || sc.slug !== MK.slug || sc.verdict==='Wait' || sc.p==null) return;
+  if(PP.trades.some(t=>t.slug===MK.slug) || c.left < 60000) return;
+  const side = sc.verdict==='Buy Up' ? 'up' : 'down', [u,d] = MK.ids, b = side==='up' ? (u?mkBest(u):{}) : (d?mkBest(d):{}), ask = b.ask;
+  if(ask==null || ask <= 0.01 || ask >= 0.99) return;
+  const pSide = side==='up' ? sc.p : 1 - sc.p, kelly = (pSide - ask)/(1 - ask);
+  if(kelly <= 0) return;
+  const R = RISK[PP.risk] || RISK.normal, frac = Math.min(kelly/R.div, R.cap);
+  let stake = Math.max(1, Math.floor(PP.cash*frac*100)/100);
+  const per = 1 + 0.07*(1-ask); if(stake*per > PP.cash) stake = Math.floor(PP.cash/per*100)/100;
+  if(stake < 1) return;
+  const sh = stake/ask, f = fee(ask, sh);
+  PP.cash -= stake + f;
+  PP.trades.unshift({id:Date.now(), t:Date.now(), sym:SYM, slug:MK.slug, ts:MK.ts, side, ask, stake, sh, fee:f, status:'open', pSide, why:`Scout: ${sc.up} up / ${sc.dn} down; model ${Math.round(pSide*100)}% vs price ${Math.round(ask*100)}¢`});
+  save(); log(`Bought ${side==='up'?'Up':'Down'} at ${cents(ask)} for ${m2(stake)}.`);
+  toast(`Apex (paper): bought ${SYM} ${side==='up'?'Up':'Down'} at ${cents(ask)}, $${stake.toFixed(2)}.`);
+}
+function exitEarly(){
+  const c = SIG.cur; if(!c || !AG.judge) return;
+  for(const t of openTrades()){
+    if(t.sym!==SYM || t.ts!==MK.ts || Date.now()-t.t < 20000) continue;
+    const r = AG.judge(t.side, t.sh, t.stake + t.fee, c, c.left/60000);
+    if(r.act!=='SELL' || r.bid==null) continue;
+    const proceeds = t.sh*r.bid - fee(r.bid, t.sh);
+    PP.cash += proceeds; t.status = 'sold'; t.exit = r.bid; t.fee += fee(r.bid, t.sh); t.pnl = proceeds - t.stake - (t.fee - fee(r.bid, t.sh)); t.endWhy = r.why; t.closed = Date.now();
+    point(); save(); log(`Sold ${t.side==='up'?'Up':'Down'} early at ${cents(r.bid)} (${sg(t.pnl)}).`);
+    toast(`Apex (paper): sold ${t.side==='up'?'Up':'Down'} at ${cents(r.bid)}, ${sg(t.pnl)}.`);
+  }
+}
+const asked = {};
+async function settle(){
+  for(const t of openTrades()){
+    if(Date.now() < (t.ts+960)*1000 || (asked[t.id] && Date.now()-asked[t.id] < 20000)) continue;
+    asked[t.id] = Date.now();
+    try{
+      const ev = (await (await fetch(`https://gamma-api.polymarket.com/events?slug=${t.slug}`)).json())[0]; if(!ev || !ev.closed) continue;
+      const upWon = JSON.parse(ev.markets[0].outcomePrices).map(Number)[0] > 0.5, won = (t.side==='up') === upWon;
+      if(won) PP.cash += t.sh;
+      t.status = won ? 'won' : 'lost'; t.pnl = (won ? t.sh : 0) - t.stake - t.fee; t.closed = Date.now();
+      point(); save(); log(`${t.side==='up'?'Up':'Down'} ${won?'won':'lost'} (${sg(t.pnl)}).`);
+      toast(`Apex (paper): ${t.sym} ${winName(t.ts)} ${won?'won':'lost'}, ${sg(t.pnl)}.`);
+    }catch(e){}
+  }
+  loanIfBroke();
+}
+
+/* ---------- painting ---------- */
+function paint(force){
+  const done = PP.trades.filter(t=>t.status!=='open'), won = done.filter(t=>t.pnl>0), eq = equity(), ow = owed(), pl = eq - START - ow;
+  const fees = PP.trades.reduce((a,t)=>a+t.fee,0);
+  $p('pOn').textContent = PP.on ? 'Pause Apex' : 'Start Apex'; $p('pRisk').value = PP.risk;
+  $p('pCash').textContent = m2(PP.cash); $p('pCashS').textContent = openTrades().length ? `${m2(openValue())} in a trade` : 'not in a trade';
+  $p('pEqv').textContent = m2(eq);
+  $p('pPl').textContent = sg(pl); $p('pPl').className = pl>0?'up':pl<0?'dn':''; $p('pPlS').textContent = `${((eq/(START+ow)-1)*100).toFixed(1)}% on $${(START+ow).toFixed(0)} given`;
+  $p('pRec').textContent = done.length ? `${won.length}–${done.length-won.length}` : '–'; $p('pRecS').textContent = done.length ? `won–lost · ${Math.round(won.length/done.length*100)}% wins` : 'no finished trades';
+  $p('pFee').textContent = m2(fees); $p('pFeeS').textContent = `${PP.trades.length} trades`;
+  $p('pLent').textContent = m2(ow); $p('pLentS').textContent = PP.loans.length ? `${PP.loans.length} loan${PP.loans.length>1?'s':''} of $${LOAN}` : 'no loans';
+  // status line
+  const sc = window.AG && AG.scout, o = openTrades().find(t=>t.sym===SYM && t.ts===MK.ts), left = SIG.cur ? Math.ceil(SIG.cur.left/60000) : null;
+  let s;
+  if(!PP.on) s = 'Apex is paused. Press Start Apex to let it trade.';
+  else if(!POLY[SYM]) s = `Apex only trades coins with a Polymarket 15-minute market. Switch to BTC, ETH, SOL, XRP or DOGE on the Live page.`;
+  else if(o) s = `In a trade: <b class="${o.side==='up'?'up':'dn'}">${o.side==='up'?'Up':'Down'}</b> ${SYM} at ${cents(o.ask)}, ${m2(o.stake)} stake, ${left} min left. Closer is watching for the right time to sell.`;
+  else if(PP.trades.some(t=>t.slug===MK.slug)) s = `Done with this ${SYM} window. Waiting for the next one (${left} min).`;
+  else s = `Watching ${SYM} ${MK.ts ? winName(MK.ts) : ''}. Scout says <b>${sc ? sc.verdict : 'Wait'}</b>${sc ? ` (${sc.up} up / ${sc.dn} down)` : ''}. Apex buys only when Scout says Buy and the price leaves room for profit.`;
+  if(PP.last) s += `<br><span class="mute" style="font-size:12.5px">Last action: ${PP.last}</span>`;
+  $p('pStat').className = 'pstat ' + (PP.on ? 'on' : 'off'); $p('pStat').innerHTML = s;
+  if(!dirty && !force) return; dirty = false;
+  $p('pRows').innerHTML = PP.trades.length ? PP.trades.slice(0,300).map(t=>{
+    const res = t.status==='open' ? '<span class="mute">open</span>' : t.status==='sold' ? `sold at ${cents(t.exit)}` : t.status;
+    return `<tr><td class="num">${etT.format(new Date(t.t))}</td><td>${t.sym} ${winName(t.ts)}</td><td class="${t.side==='up'?'up':'dn'}">${t.side==='up'?'Up':'Down'}</td><td class="num r">${cents(t.ask)}</td><td class="num r">${m2(t.stake)}</td><td class="num r">${m2(t.fee)}</td><td class="${t.status==='won'?'up':t.status==='lost'?'dn':''}">${res}</td><td class="num r ${t.pnl>0?'up':t.pnl<0?'dn':''}">${t.pnl==null?'':sg(t.pnl)}</td><td class="mute" style="font-size:12px">${t.endWhy || t.why}</td></tr>`; }).join('')
+    : '<tr><td colspan="9" class="empty">No trades yet. Apex waits for Scout to find an edge; that can take several windows.</td></tr>';
+  $p('pLoans').innerHTML = PP.loans.length ? PP.loans.slice().reverse().map(l=>`<tr><td>${l.n}</td><td class="num">${new Date(l.t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td class="num r">$${l.amount.toFixed(2)}</td><td class="num r">${m2(l.before)}</td><td class="num r">$${l.total.toFixed(2)}</td><td>${l.why}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">No loans yet. Apex still has its own money.</td></tr>';
+  drawEq();
+}
+function drawEq(){
+  const cv = $p('pEq'); if(page.style.display==='none') return;
+  const dpr = window.devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight; if(!W) return;
+  cv.width = W*dpr; cv.height = H*dpr; const x = cv.getContext('2d'); x.scale(dpr,dpr);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const pts = PP.curve.concat([{t:Date.now(), eq:equity(), owed:START+owed()}]);
+  const L = 58, R = 10, T = 10, B = 20, vs = pts.flatMap(p=>[p.eq, p.owed]);
+  let lo = Math.min(...vs), hi = Math.max(...vs); if(hi-lo < 2){ hi += 1; lo -= 1; } const pad = (hi-lo)*0.1; lo -= pad; hi += pad;
+  const X = i => L + (pts.length>1 ? i/(pts.length-1) : 0.5)*(W-L-R), Y = v => T + (hi-v)/(hi-lo)*(H-T-B);
+  x.font = '11px "Roboto Mono",monospace'; x.fillStyle = css('--mute'); x.strokeStyle = css('--line'); x.lineWidth = 1;
+  for(let k=0;k<=3;k++){ const v = lo+(hi-lo)*k/3; x.beginPath(); x.moveTo(L,Y(v)); x.lineTo(W-R,Y(v)); x.stroke(); x.fillText('$'+v.toFixed(0), 4, Y(v)+4); }
+  x.setLineDash([5,4]); x.strokeStyle = css('--amber'); x.beginPath(); pts.forEach((p,i)=> i ? x.lineTo(X(i),Y(p.owed)) : x.moveTo(X(i),Y(p.owed))); x.stroke(); x.setLineDash([]);
+  const last = pts[pts.length-1], col = last.eq >= last.owed ? css('--up') : css('--dn');
+  x.beginPath(); pts.forEach((p,i)=> i ? x.lineTo(X(i),Y(p.eq)) : x.moveTo(X(i),Y(p.eq))); x.strokeStyle = col; x.lineWidth = 2; x.stroke();
+  x.beginPath(); x.arc(X(pts.length-1), Y(last.eq), 3.5, 0, 7); x.fillStyle = col; x.fill();
+  $p('pEqN').textContent = `Solid line: what Apex's money is worth. Dashed amber line: what it was given ($${START} + $${owed().toFixed(0)} lent). Above the dashed line means it's ahead.`;
+}
+
+/* ---------- controls ---------- */
+$p('pOn').onclick = () => { PP.on = !PP.on; save(); log(PP.on ? 'Started.' : 'Paused.'); paint(); };
+$p('pRisk').onchange = e => { PP.risk = e.target.value; save(); log(`Bet size set to ${RISK[PP.risk].name}.`); paint(); };
+$p('pReset').onclick = e => { const b = e.target; if(b.dataset.armed){ Object.assign(PP, {cash:START, trades:[], loans:[], curve:[], last:'Started over with $'+START+'.', created:Date.now()}); point(); save(); dirty = true; paint(true); b.textContent = 'Start over'; delete b.dataset.armed; }
+  else { b.dataset.armed = '1'; b.textContent = 'Erase everything?'; setTimeout(()=>{ delete b.dataset.armed; b.textContent = 'Start over'; }, 4000); } };
+window.addEventListener('resize', () => { if(page.style.display!=='none') drawEq(); });
+
+setInterval(()=>{ try{ enter(); exitEarly(); }catch(e){ console.warn('apex', e); } paint(); }, 1000);
+setInterval(settle, 10000); settle();
+setInterval(()=>{ if(openTrades().length){ point(); save(); } if(page.style.display!=='none') drawEq(); }, 60000);
+if(location.hash==='#practice') show('practice');
+window.APEX = PP;
 })();
 </script>
 </body>
