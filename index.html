@@ -1447,5 +1447,135 @@ setInterval(()=>{ if(page.style.display!=='none' && S) paint(); }, 5000);
 if(location.hash==='#practice') show('practice');
 })();
 </script>
+<script>
+/* ================= Sage: chat with the market agent ================= */
+(function(){
+const SAGE_URL = 'https://big-wheal-apex.nazrullahamin001.workers.dev/chat';
+const $s = id => document.getElementById(id);
+const st = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+let H = st.get('bw_sage', []), busy = false;
+
+const css = document.createElement('style');
+css.textContent = `
+.sageBtn{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;background:var(--blue);color:var(--surface);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(26,115,232,.35)}
+.sageBtn svg{width:18px;height:18px}
+.sageP{position:fixed;right:20px;bottom:20px;z-index:21;width:400px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 40px));display:none;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.22);overflow:hidden}
+.sageP.on{display:flex}
+.sgH{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sgH .av{width:32px;height:32px;border-radius:50%;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-weight:700}
+.sgH b{display:block;font-size:14.5px}.sgH small{color:var(--mute);font-size:12px}
+.sgH button{margin-left:auto;border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer;padding:6px}
+.sgH button + button{margin-left:0;font-size:20px;line-height:1}
+.sgL{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.sgM{max-width:88%;padding:9px 12px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere}
+.sgM.u{align-self:flex-end;background:var(--blue);color:var(--surface);border-bottom-right-radius:4px;white-space:pre-wrap}
+.sgM.a{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
+.sgM.a ul{margin:4px 0;padding-left:18px}.sgM.a p{margin:0 0 6px}.sgM.a p:last-child{margin:0}
+.sgM.err{background:var(--dn-bg);color:var(--dn)}
+.sgM small{display:block;color:var(--faint);font-size:11px;margin-top:4px}
+.sgT{align-self:flex-start;color:var(--mute);font-size:13px;display:flex;gap:6px;align-items:center}
+.sgT i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:sgB 1s infinite}.sgT i:nth-child(2){animation-delay:.15s}.sgT i:nth-child(3){animation-delay:.3s}
+@keyframes sgB{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.sgC{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.sgC button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.sgC button:hover{background:var(--s2)}
+.sgF{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.sgF textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);max-height:120px;min-height:40px}
+.sgF button{border:0;border-radius:12px;background:var(--blue);color:var(--surface);font:600 14px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+.sgF button:disabled{opacity:.5;cursor:default}
+.sgN{padding:0 14px 8px;color:var(--faint);font-size:11px}
+@media(max-width:600px){.sageP{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;border-radius:0;border:0}.sageBtn{right:14px;bottom:14px}}
+`;
+document.head.appendChild(css);
+
+const btn = document.createElement('button');
+btn.className = 'sageBtn'; btn.id = 'sageBtn'; btn.type = 'button';
+btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask Sage';
+const P = document.createElement('div');
+P.className = 'sageP'; P.id = 'sageP'; P.setAttribute('role','dialog'); P.setAttribute('aria-label','Chat with Sage');
+P.innerHTML = `<div class="sgH"><div class="av">S</div><div><b>Sage</b><small>Market chat agent · sees this page, Apex and live stock prices</small></div><button type="button" id="sageClr">Clear</button><button type="button" id="sageX" aria-label="Close">×</button></div>
+<div class="sgL" id="sageL"></div>
+<div class="sgC" id="sageC"></div>
+<form class="sgF" id="sageF"><textarea id="sageI" rows="1" placeholder="Ask Sage anything…"></textarea><button id="sageS" type="submit">Send</button></form>
+<div class="sgN">Analysis, not financial advice. Sage can be wrong; check the numbers before you bet.</div>`;
+document.body.appendChild(btn); document.body.appendChild(P);
+
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function md(t){
+  const lines = esc(t).split('\n'); let out = '', inList = false;
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  for(const raw of lines){
+    const l = raw.trim(), m = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)/);
+    if(m){ if(!inList){ out += '<ul>'; inList = true; } out += '<li>' + inline(m[1]) + '</li>'; continue; }
+    if(inList){ out += '</ul>'; inList = false; }
+    if(!l) continue;
+    const h = l.match(/^#{1,4}\s+(.*)/);
+    out += '<p>' + (h ? '<b>' + inline(h[1]) + '</b>' : inline(l)) + '</p>';
+  }
+  return out + (inList ? '</ul>' : '');
+}
+
+function chips(){
+  const sym = (typeof SYM!=='undefined' ? SYM : 'BTC'), practice = location.hash === '#practice';
+  const list = practice
+    ? ['How is Apex doing?', 'Which coin has the best edge now?', 'Why did Apex lose its last trade?']
+    : [`Buy Up or Down on ${sym} now?`, 'When should I sell?', 'Any warnings right now?', 'How is NVDA doing today?'];
+  $s('sageC').innerHTML = H.length > 2 ? '' : list.map(x=>`<button type="button">${esc(x)}</button>`).join('');
+}
+function render(){
+  const L = $s('sageL');
+  if(!H.length) L.innerHTML = `<div class="sgM a"><p>Hi, I'm <b>Sage</b>. I can see the live market on this page, Apex's trades, and live stock prices.</p><p>Ask me whether to buy Up or Down, when to sell, what an alert means, or about any stock (use its ticker, like AAPL).</p></div>`;
+  else L.innerHTML = H.map(m=> m.role==='user' ? `<div class="sgM u">${esc(m.content)}</div>` : `<div class="sgM a${m.err?' err':''}">${md(m.content)}${m.meta?`<small>${esc(m.meta)}</small>`:''}</div>`).join('');
+  if(busy) L.insertAdjacentHTML('beforeend', '<div class="sgT" id="sageT"><i></i><i></i><i></i><span>Sage is reading the market…</span></div>');
+  L.scrollTop = L.scrollHeight; chips();
+  $s('sageS').disabled = busy;
+}
+
+function context(){
+  const c = {page: location.hash === '#practice' ? 'Practice (Apex paper trading)' : 'Live', coin: (typeof SYM!=='undefined' ? SYM : null)};
+  try{ const s = typeof SIG!=='undefined' && SIG.cur; if(s && s.px!=null){
+    const mk = typeof MK!=='undefined' ? MK : {};
+    c.market = {price:s.px, priceToBeat:mk.ptb ?? null, gapToBeat:s.gap, minutesLeft: s.left!=null ? +(s.left/60000).toFixed(1) : null,
+      signal:s.sig, signalWhy:s.why, modelChanceUp: s.p!=null ? Math.round(s.p*100)+'%' : null, zScore: s.z!=null ? +s.z.toFixed(2) : null,
+      upPriceCents: s.pu!=null ? Math.round(s.pu*100) : null, downPriceCents: s.pd!=null ? Math.round(s.pd*100) : null,
+      upAskCents: s.bu && s.bu.ask!=null ? Math.round(s.bu.ask*100) : null, downAskCents: s.bd && s.bd.ask!=null ? Math.round(s.bd.ask*100) : null,
+      market: mk.slug || null, ageSeconds: s.at ? Math.round((Date.now()-s.at)/1000) : null};
+  } }catch(e){}
+  try{ const a = window.AG && AG.scout; if(a) c.scout = {verdict:a.verdict, why:a.why, chanceUp: a.p!=null ? Math.round(a.p*100)+'%' : null, edgeUp:a.edgeU, edgeDown:a.edgeD}; }catch(e){}
+  try{ const v = $s('clV'); if(v && v.textContent.trim()) c.closer = v.textContent.trim().slice(0,160); }catch(e){}
+  try{ c.recentAlerts = st.get('bw_alerts', []).slice(0,5).map(x=>({minsAgo:Math.round((Date.now()-x.t)/60000), sev:x.sev, coin:x.sym, msg:String(x.msg).replace(/<[^>]+>/g,'').slice(0,140)})); }catch(e){}
+  try{ const J = window.BWJ && BWJ.J; if(J){ const done = J.trades.filter(t=>t.res), won = done.filter(t=>t.pnl>0).length, open = J.trades.filter(t=>!t.res);
+    c.myJournal = {bankroll:J.cfg.bankroll, maxBetPerTrade: +(J.cfg.bankroll*J.cfg.betPct/100).toFixed(2), tradesDone:done.length, won, lost:done.length-won,
+      totalPnl: +done.reduce((s,t)=>s+(t.pnl||0),0).toFixed(2), openTrades: open.slice(0,3).map(t=>({coin:t.sym, side:t.side, priceCents:Math.round(t.p*100), amount:t.amt})),
+      coolingDown: J.cfg.lockUntil > Date.now()}; } }catch(e){}
+  return c;
+}
+
+async function send(text){
+  text = String(text||'').trim(); if(!text || busy) return;
+  H.push({role:'user', content:text}); busy = true; render(); st.set('bw_sage', H.slice(-40));
+  const ctrl = new AbortController(), to = setTimeout(()=>ctrl.abort(), 95000);
+  try{
+    const r = await fetch(SAGE_URL, {method:'POST', headers:{'content-type':'application/json'}, signal:ctrl.signal,
+      body: JSON.stringify({messages: H.filter(m=>!m.err).slice(-12).map(m=>({role:m.role, content:m.content})), context: context()})});
+    const j = await r.json().catch(()=>({}));
+    if(j.reply){ const name = (j.model||'').split('/').pop(); H.push({role:'assistant', content:j.reply, meta:`${name}${j.ms?' · '+(j.ms/1000).toFixed(1)+'s':''}${j.quotes&&j.quotes.length?' · live quotes':''}`}); }
+    else H.push({role:'assistant', err:true, content: j.error || `Sage could not answer (error ${r.status}). Try again in a minute.`});
+  }catch(e){ H.push({role:'assistant', err:true, content: e.name==='AbortError' ? 'Sage took too long to answer. Try again.' : 'Could not reach Sage. Check your connection and try again.'}); }
+  clearTimeout(to); busy = false; st.set('bw_sage', H.slice(-40)); render();
+}
+
+const open = v => { P.classList.toggle('on', v); btn.style.display = v ? 'none' : ''; if(v){ render(); setTimeout(()=>$s('sageI').focus(), 50); } };
+btn.onclick = () => open(true);
+$s('sageX').onclick = () => open(false);
+$s('sageClr').onclick = () => { if(busy) return; H = []; st.set('bw_sage', H); render(); };
+$s('sageC').onclick = e => { const b = e.target.closest('button'); if(b) send(b.textContent); };
+$s('sageF').onsubmit = e => { e.preventDefault(); const i = $s('sageI'); const v = i.value; i.value = ''; i.style.height = ''; send(v); };
+$s('sageI').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $s('sageF').requestSubmit(); } });
+$s('sageI').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(120, e.target.scrollHeight) + 'px'; });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && P.classList.contains('on')) open(false); });
+window.SAGE = {send, open, context};
+})();
+</script>
 </body>
 </html>
