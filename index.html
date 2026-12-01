@@ -1346,7 +1346,7 @@ st.textContent = `.vnav{display:inline-flex;border:1px solid var(--line);border-
 .plog div{display:flex;gap:10px}.plog time{color:var(--mute);font-family:"Roboto Mono",monospace;flex:none}`;
 document.head.appendChild(st);
 
-const nav = document.createElement('div'); nav.className = 'vnav'; nav.innerHTML = '<a href="#" data-v="live" class="on">Live</a><a href="#practice" data-v="practice">Practice</a>';
+const nav = document.createElement('div'); nav.className = 'vnav'; nav.innerHTML = '<a href="#" data-v="live" class="on">Live</a><a href="#practice" data-v="practice">Practice</a><a href="#council" data-v="council">Council</a>';
 document.querySelector('.bar-in .logo').after(nav);
 const liveMain = document.querySelector('main');
 const page = document.createElement('main'); page.id = 'practice'; page.style.display = 'none';
@@ -1378,13 +1378,15 @@ page.innerHTML = `
   <div class="mute" style="font-size:12px;margin-top:10px">All money here is fake. Apex runs on a free Cloudflare server and checks the markets once a minute, so every device shows the same Apex. Fills use the live best price plus Polymarket's taker fee, but real orders could fill worse. Nothing here is financial advice.</div></section>`;
 liveMain.after(page);
 function show(v){
-  const prac = v==='practice'; liveMain.style.display = prac ? 'none' : ''; page.style.display = prac ? '' : 'none';
+  const prac = v==='practice', cn = document.getElementById('council'); if(v==='council' && !cn) v = 'live';
+  liveMain.style.display = v==='live' ? '' : 'none'; page.style.display = prac ? '' : 'none'; if(cn) cn.style.display = v==='council' ? '' : 'none'; document.body.classList.toggle('cnOn', v==='council');
   nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on', a.dataset.v===v));
-  document.title = prac ? 'Practice · Big Wheal' : `${SYM} · Big Wheal Flow`;
-  if(prac){ pull(); } setTimeout(()=>window.dispatchEvent(new Event('resize')), 50);
+  document.title = prac ? 'Practice · Big Wheal' : v==='council' ? 'Council · Big Wheal' : `${SYM} · Big Wheal Flow`;
+  if(prac){ pull(); } if(v==='council' && window.COUNCIL) COUNCIL.onShow(); setTimeout(()=>window.dispatchEvent(new Event('resize')), 50);
 }
-nav.onclick = e => { const a = e.target.closest('a'); if(!a) return; e.preventDefault(); try{ history.replaceState(null, '', location.pathname + location.search + (a.dataset.v==='practice' ? '#practice' : '')); }catch(x){} show(a.dataset.v); };
-window.addEventListener('hashchange', () => show(location.hash==='#practice' ? 'practice' : 'live'));
+nav.onclick = e => { const a = e.target.closest('a'); if(!a) return; e.preventDefault(); try{ history.replaceState(null, '', location.pathname + location.search + (a.dataset.v==='live' ? '' : '#'+a.dataset.v)); }catch(x){} show(a.dataset.v); };
+window.addEventListener('hashchange', () => show(location.hash==='#practice' ? 'practice' : location.hash==='#council' ? 'council' : 'live'));
+window.BWShow = show;
 
 async function pull(){
   if(APEX_URL.startsWith('__')){ fetchErr = 'Apex Cloud is being set up.'; paint(); return; }
@@ -1445,6 +1447,231 @@ window.addEventListener('resize', () => drawEq());
 setInterval(()=>{ if(page.style.display!=='none') pull(); }, 20000);
 setInterval(()=>{ if(page.style.display!=='none' && S) paint(); }, 5000);
 if(location.hash==='#practice') show('practice');
+})();
+</script>
+<script>
+/* ================= The Council: five AI agents that debate, agree, then ask before trading ================= */
+(function(){
+const API = 'https://big-wheal-apex.nazrullahamin001.workers.dev';
+const $c = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const m2 = v => (v<0?'−':'') + '$' + Math.abs(+v||0).toFixed(2);
+const sg = v => (v>=0?'+':'−') + '$' + Math.abs(v).toFixed(2);
+const tE = t => new Date(t).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const COINS = ['BTC','ETH','SOL','XRP','DOGE'];
+const AG = {
+  oracle:{n:'Oracle', r:'the Probability Owl', g:'◉', c:'#1a73e8', d:'Speaks only in odds and expected value. Finds the true chance and compares it with the price after fees.'},
+  witch:{n:'Tape Witch', r:'the order-flow reader', g:'✶', c:'#a142f4', d:'Reads the tape like tea leaves: momentum, who is buying faster, what the crowd is doing.'},
+  mirror:{n:'Mirror', r:'the Contrarian', g:'◐', c:'#12b5cb', d:'Argues the opposite of the room on purpose and hunts for crowded, overreacting trades.'},
+  kelly:{n:'Ghost of Kelly', r:'the bet-sizing ghost', g:'♄', c:'#5f6368', d:'Haunted by gamblers who went broke. Checks the bet size against the bankroll and vetoes oversized bets.'},
+  swan:{n:'Black Swan', r:'the risk hunter', g:'▲', c:'#d93025', d:'Paranoid on purpose. Asks what kills this trade: time, volatility, stale data, thin markets, fees.'},
+  chair:{n:'The Chair', r:'moderator', g:'§', c:'#188038'}
+};
+const ORDER = ['oracle','witch','mirror','kelly','swan'];
+let C = null, coin = (typeof SYM!=='undefined' && COINS.includes(SYM)) ? SYM : 'BTC', busy = false, local = [], lastErr = null, timer = null;
+
+const css = document.createElement('style');
+css.textContent = `
+#council .cnTop{display:flex;gap:14px;align-items:flex-start}
+#council .cnLogo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;background:conic-gradient(from 200deg,#1a73e8,#a142f4,#12b5cb,#5f6368,#d93025,#1a73e8);flex:none}
+#council h2{margin:0;font-size:20px}
+#council .cnTop p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
+.cnAgents{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:1000px){.cnAgents{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.cnAgents{grid-template-columns:repeat(2,1fr)}}
+.cnA{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.cnA .h{display:flex;gap:8px;align-items:center}
+.cnAv{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
+.cnA b{font-size:13.5px;display:block;line-height:1.2}.cnA small{color:var(--mute);font-size:11.5px}
+.cnA p{margin:6px 0 0;font-size:12px;color:var(--mute);line-height:1.4}
+.cnA code{font-size:10.5px;color:var(--faint);background:none;padding:0}
+.cnStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:700px){.cnStats{grid-template-columns:repeat(2,1fr)}}
+.cnStats div{background:var(--s2);border-radius:12px;padding:10px 12px}.cnStats small{display:block;color:var(--mute);font-size:12px}.cnStats b{font:600 18px "Roboto Mono",monospace}
+.cnRoom{display:flex;flex-direction:column;gap:10px}
+.cnCoins{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cnCoins button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cnCoins button.on{background:var(--blue-bg);color:var(--blue);border-color:transparent;font-weight:600}
+.cnStream{max-height:640px;min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.cnU{align-self:flex-end;max-width:80%;background:var(--blue);color:var(--surface);padding:9px 13px;border-radius:14px 14px 4px 14px;white-space:pre-wrap}
+.cnDiv{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.cnDiv:before,.cnDiv:after{content:"";flex:1;height:1px;background:var(--line)}
+.cnM{display:flex;gap:10px;align-items:flex-start;max-width:92%;animation:cnIn .35s ease both}
+@keyframes cnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cnM .bub{background:var(--s2);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:13.5px;line-height:1.5}
+.cnM .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px}.cnM .who b{font-size:13px}.cnM .who small{color:var(--faint);font-size:11px}
+.cnV{font:600 11px Inter,sans-serif;border-radius:999px;padding:2px 8px;background:var(--s2);color:var(--mute);border:1px solid var(--line)}
+.cnV.ok,.cnV.up{background:var(--up-bg);color:var(--up);border-color:transparent}.cnV.no,.cnV.down{background:var(--dn-bg);color:var(--dn);border-color:transparent}
+.cnChair .bub{background:var(--surface);border:1px solid var(--line)}
+.cnChair .bub ul{margin:4px 0;padding-left:18px}.cnChair .bub p{margin:0 0 6px}.cnChair .bub p:last-child{margin:0}
+.cnDec{border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.cnDec.ok{background:var(--up-bg);color:var(--up)}.cnDec.no{background:var(--dn-bg);color:var(--dn)}.cnDec.info{background:var(--s2);color:var(--mute);font-weight:500}
+.cnProp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);max-width:520px}
+body.cnOn .sageBtn{display:none}
+.cnProp table{width:100%;font-size:13px;margin:6px 0 10px}.cnProp td{padding:3px 0}.cnProp td+td{text-align:right;font-family:"Roboto Mono",monospace}
+.cnBtns{display:flex;gap:8px;flex-wrap:wrap}
+.cnBtns button{border:0;border-radius:999px;padding:9px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.cnBtns .go{background:var(--up);color:#fff}.cnBtns .stop{background:var(--s2);color:var(--ink)}
+.cnBtns button:disabled{opacity:.5;cursor:default}
+.cnWait{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:13px}
+.cnWait .cnAv{animation:cnP 1.2s infinite}.cnWait .cnAv:nth-child(2){animation-delay:.15s}.cnWait .cnAv:nth-child(3){animation-delay:.3s}.cnWait .cnAv:nth-child(4){animation-delay:.45s}.cnWait .cnAv:nth-child(5){animation-delay:.6s}
+@keyframes cnP{0%,100%{transform:scale(.85);opacity:.5}50%{transform:scale(1);opacity:1}}
+.cnChips{display:flex;gap:6px;flex-wrap:wrap}
+.cnChips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.cnChips button.hi{background:var(--blue-bg);color:var(--blue);border-color:transparent;font-weight:600}
+.cnForm{display:flex;gap:8px}
+.cnForm textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);min-height:44px;max-height:120px}
+.cnForm button{border:0;border-radius:12px;background:var(--blue);color:var(--surface);font:600 14px Inter,system-ui,sans-serif;padding:0 18px;cursor:pointer}
+.cnForm button:disabled{opacity:.5}
+.cnLog{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:4px;font-size:13px}.cnLog div{display:flex;gap:10px}.cnLog time{color:var(--mute);font-family:"Roboto Mono",monospace;flex:none}
+`;
+document.head.appendChild(css);
+
+const page = document.createElement('main'); page.id = 'council'; page.style.display = 'none';
+const H3 = t => `<h3 style="margin:0;font-size:16px;font-weight:600">${t}</h3>`;
+const av = (k, size) => `<div class="cnAv" style="background:${AG[k].c}${size?`;width:${size}px;height:${size}px`:''}" title="${esc(AG[k].n)}">${AG[k].g}</div>`;
+page.innerHTML = `
+<section class="card">
+  <div class="cnTop"><div class="cnLogo">⚖</div><div style="flex:1">
+    <h2>The Council <span class="mute" style="font-size:14px;font-weight:500">· five AI agents that argue before they trade</span></h2>
+    <p>Each agent runs on a different AI model with its own personality. They study the live market, <b>debate in two rounds</b> and answer anything you ask. A trade happens only when <b>all five agree</b>, and only after <b>you approve</b> it. Tell them something like <b>"put 30 on up"</b>: they'll argue it out and show you the numbers first. They trade a $500 <b>paper-money</b> account on the server, so your phone and Mac see the same council.</p>
+  </div></div>
+  <div class="cnAgents" id="cnAgents">${ORDER.map(k=>`<div class="cnA"><div class="h">${av(k)}<div><b>${AG[k].n}</b><small>${AG[k].r}</small></div></div><p>${AG[k].d}</p><code data-m="${k}"></code></div>`).join('')}</div>
+  <div class="cnStats">
+    <div><small>Cash</small><b id="cnCash">–</b></div>
+    <div><small>Worth now</small><b id="cnEq">–</b></div>
+    <div><small>Profit / loss</small><b id="cnPl">–</b></div>
+    <div><small>Record</small><b id="cnRec">–</b></div>
+    <div><small>Lent money</small><b id="cnLent" style="color:var(--amber)">$0.00</b></div>
+  </div>
+</section>
+<section class="card" style="margin-top:16px"><div class="cnRoom">
+  <div class="head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">${H3('Council room')}<div class="cnCoins" id="cnCoins"></div></div>
+  <div class="cnStream" id="cnStream"></div>
+  <div class="cnChips" id="cnChips"></div>
+  <form class="cnForm" id="cnForm"><textarea id="cnIn" rows="1" placeholder='Ask anything, or say "put 30 on up"'></textarea><button id="cnGo" type="submit">Send</button></form>
+  <div style="font-size:11.5px;color:var(--faint)">Paper money only. The council can be wrong; nothing here is financial advice. A debate takes about 20–60 seconds.</div>
+</div></section>
+<section class="card" style="margin-top:16px"><div class="head">${H3('Council trades')}</div>
+  <div class="scroll" style="margin-top:10px;max-height:380px"><table><thead><tr><th>Time</th><th>Market</th><th>Side</th><th class="r">Bought at</th><th class="r">Stake</th><th class="r">Fee</th><th>Result</th><th class="r">P&amp;L</th></tr></thead><tbody id="cnTrades"></tbody></table></div>
+  <div class="cnLog" id="cnLog" style="margin-top:12px"></div>
+</section>`;
+const liveMain = document.querySelector('main');
+(document.getElementById('practice') || liveMain).after(page);
+
+function md(t){
+  const lines = esc(t).split('\n'); let out = '', inL = false;
+  const il = s => s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+  for(const raw of lines){ const l = raw.trim(), m = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)/);
+    if(m){ if(!inL){ out += '<ul>'; inL = true; } out += '<li>'+il(m[1])+'</li>'; continue; }
+    if(inL){ out += '</ul>'; inL = false; } if(!l) continue; const h = l.match(/^#{1,4}\s+(.*)/); out += '<p>'+(h?'<b>'+il(h[1])+'</b>':il(l))+'</p>'; }
+  return out + (inL ? '</ul>' : '');
+}
+const vcls = v => v==='APPROVE'?'ok':v==='REJECT'?'no':v==='UP'?'up':v==='DOWN'?'down':'';
+const vlab = v => ({APPROVE:'Approve', REJECT:'Reject', UP:'Up', DOWN:'Down', WAIT:'Wait', NA:'—'})[v] || 'no vote';
+
+function placedOf(p){ if(!p || !C) return null; const pr = (C.proposals||[]).find(x=>x.id===p.id); if(pr && pr.placed) return pr.placed; const t = (C.trades||[]).find(x=>x.proposal===p.id); return t ? t.t : null; }
+function sessionHTML(s, anim){
+  let h = `<div class="cnU">${esc(s.q)}</div>`, i = 0;
+  const d = () => anim ? ` style="animation-delay:${(i++)*0.35}s"` : '';
+  if(s.blocked){ return h + `<div class="cnDec info">${esc(s.blocked)}</div>`; }
+  (s.rounds||[]).forEach((r, ri) => {
+    h += `<div class="cnDiv">${ri===0 ? 'Round 1 · first take' : 'Round 2 · the debate'}</div>`;
+    for(const x of r){ const a = AG[x.id] || AG.oracle;
+      h += `<div class="cnM"${d()}>${av(x.id)}<div><div class="who"><b>${esc(a.n)}</b><span class="cnV ${vcls(x.vote)}">${vlab(x.vote)}${x.conf!=null?' · '+x.conf+'%':''}</span><small>${esc((x.model||'offline').split('/').pop())}</small></div><div class="bub">${x.say ? esc(x.say) : '<span class="mute">(could not answer this round)</span>'}</div></div></div>`; }
+  });
+  h += `<div class="cnM cnChair"${d()}>${av('chair')}<div><div class="who"><b>The Chair</b><small>${esc((s.chairModel||'').split('/').pop())}</small></div><div class="bub">${md(s.chair||'')}</div></div></div>`;
+  if(s.mode!=='ask'){
+    h += `<div class="cnDec ${s.agreed?'ok':'no'}"${d()}>${s.agreed ? '✓ The council agrees' : '✕ No agreement, so the council will not place this'}<span style="font-weight:500;opacity:.85">· ${esc(s.verdict||'')}</span></div>`;
+    const p = s.proposal, n = s.numbers;
+    if(s.agreed && p && n){
+      const placed = placedOf(p), expired = !placed && (Date.now() - p.at > 300000 || p.ts !== Math.floor(Date.now()/900000)*900);
+      h += `<div class="cnProp"${d()}><b>Proposed trade:</b> $${n.amount.toFixed(2)} on <b class="${p.side==='up'?'up':'dn'}">${p.side==='up'?'Up':'Down'}</b> · ${esc(p.sym)}
+        <table><tr><td>Buy price</td><td>${Math.round(n.ask*100)}¢</td></tr><tr><td>Shares</td><td>${n.shares}</td></tr><tr><td>Fee</td><td>${m2(n.fee)}</td></tr><tr><td>Total cost</td><td>${m2(n.cost)}</td></tr>
+        <tr><td>If it wins</td><td class="up">${sg(n.profitIfWin)}</td></tr><tr><td>If it loses</td><td class="dn">${sg(-n.lossIfLose)}</td></tr><tr><td>Chance needed to break even</td><td>${n.breakEven}%</td></tr><tr><td>Model's chance</td><td>${n.modelChance!=null?n.modelChance+'%':'–'}</td></tr></table>
+        <div class="cnBtns" data-p="${p.id}">${placed ? `<span class="up" style="font-weight:600">✓ Placed at ${tE(placed)}</span>` : expired ? '<span class="mute">Expired: the window moved on or 5 minutes passed. Ask again.</span>' : `<button class="go" data-act="place">Approve &amp; place</button><button class="stop" data-act="skip">Cancel</button>`}</div></div>`;
+    }
+  }
+  return h;
+}
+function renderStream(anim){
+  const el = $c('cnStream'), ss = (C && C.sessions ? C.sessions.slice().reverse() : []);
+  let h = '';
+  if(!ss.length && !local.length && !busy) h = `<div class="cnM">${av('chair')}<div><div class="who"><b>The Chair</b></div><div class="bub"><p>The council is in session. Ask us anything about the markets (or anything else), tap <b>Find a trade</b>, or tell us a bet like <b>"put 30 on up"</b>.</p><p>We debate first. We only trade when all five agree, and only after you approve.</p></div></div></div>`;
+  ss.forEach((s, i) => { h += sessionHTML(s, anim && i===ss.length-1); });
+  for(const l of local) h += l.html;
+  if(busy) h += `<div class="cnU">${esc(busy)}</div><div class="cnWait">${ORDER.map(k=>av(k, 26)).join('')}<span id="cnStep">Round 1: each agent studies the ${coin} market…</span></div>`;
+  el.innerHTML = h; el.scrollTop = el.scrollHeight;
+}
+function renderChips(){
+  $c('cnCoins').innerHTML = COINS.map(s=>`<button type="button" data-s="${s}" class="${s===coin?'on':''}">${s}</button>`).join('');
+  $c('cnChips').innerHTML = [['hi','Find a trade'], ['', 'Put $30 on Up'], ['', 'Put $10 on Down'], ['', `Is ${coin} going up or down?`], ['', 'What should I watch out for right now?']].map(([c,t])=>`<button type="button" class="${c}">${esc(t)}</button>`).join('');
+  $c('cnGo').disabled = !!busy;
+}
+function renderAccount(){
+  if(!C) return;
+  const done = (C.trades||[]).filter(t=>t.status!=='open'), won = done.filter(t=>t.pnl>0).length, lent = (C.loans||[]).reduce((a,l)=>a+l.amount,0);
+  $c('cnCash').textContent = m2(C.cash); $c('cnEq').textContent = m2(C.equity ?? C.cash);
+  const pl = (C.equity ?? C.cash) - (C.start||500) - lent; $c('cnPl').innerHTML = `<span class="${pl>=0?'up':'dn'}">${sg(pl)}</span>`;
+  $c('cnRec').textContent = `${won}–${done.length-won}`; $c('cnLent').textContent = m2(lent);
+  (C.agents||[]).forEach(a=>{ const e = page.querySelector(`code[data-m="${a.id}"]`); if(e) e.textContent = a.model.split('/').pop(); });
+  $c('cnTrades').innerHTML = (C.trades||[]).length ? C.trades.slice(0,100).map(t=>`<tr><td>${tE(t.t)}</td><td>${esc(t.sym)}</td><td class="${t.side==='up'?'up':'dn'}">${t.side==='up'?'Up':'Down'}</td><td class="r num">${Math.round(t.ask*100)}¢</td><td class="r num">${m2(t.stake)}</td><td class="r num">${m2(t.fee)}</td><td>${t.status==='open'?'<span class="mute">open</span>':t.status==='won'?'<span class="up">won</span>':'<span class="dn">lost</span>'}</td><td class="r num">${t.pnl!=null?`<span class="${t.pnl>=0?'up':'dn'}">${sg(t.pnl)}</span>`:'–'}</td></tr>`).join('') : '<tr><td colspan="8" class="mute">No trades yet. The council only trades when all five agree and you approve.</td></tr>';
+  $c('cnLog').innerHTML = (C.log||[]).slice(0,30).map(x=>`<div><time>${tE(x.t)}</time><span>${esc(x.msg)}</span></div>`).join('');
+}
+async function pull(){
+  try{ const r = await fetch(API + '/council/state', {cache:'no-store'}); const j = await r.json(); if(j && !j.error){ const was = C ? (C.sessions||[]).length : -1; const ids = new Set((j.sessions||[]).map(x=>x.id)); const keep = (C && C.sessions || []).filter(x=>!ids.has(x.id) && Date.now()-x.t < 180000); j.sessions = [...keep, ...(j.sessions||[])].slice(0,12); C = j; renderAccount(); if(!busy && (was !== (C.sessions||[]).length || was===-1)) renderStream(false); } }
+  catch(e){}
+}
+function parseTrade(t){
+  const s = t.toLowerCase().replace(/,/g,'');
+  let m = s.match(/\$?\s*(\d+(?:\.\d+)?)\s*(?:\$|dollars?|bucks|usd)?\s*(?:on|in|into|for)?\s*(?:the\s+)?\b(up|down)\b/), amt, side;
+  if(m){ amt = +m[1]; side = m[2]; } else { m = s.match(/\b(up|down)\b\s*(?:for|with)?\s*\$\s*(\d+(?:\.\d+)?)/); if(m){ side = m[1]; amt = +m[2]; } }
+  if(!amt || !side || /%/.test(s.slice(s.indexOf(String(amt)), s.indexOf(String(amt))+String(amt).length+2))) return null;
+  const cm = s.match(/\b(btc|bitcoin|eth|ethereum|sol|solana|xrp|ripple|doge|dogecoin)\b/), map = {bitcoin:'BTC', ethereum:'ETH', solana:'SOL', ripple:'XRP', dogecoin:'DOGE'};
+  return {amount:amt, side, sym: cm ? (map[cm[1]] || cm[1].toUpperCase()) : null};
+}
+function context(){ try{ return window.SAGE ? SAGE.context() : null; }catch(e){ return null; } }
+function pastTalk(){ return (C && C.sessions ? C.sessions.slice(0,3).reverse() : []).flatMap(s=>[{role:'user', content:s.q}, {role:'assistant', content:s.chair||''}]); }
+
+async function send(raw){
+  const text = String(raw||'').trim(); if(!text || busy) return;
+  let body;
+  if(/^find a trade/i.test(text)) body = {mode:'idea'};
+  else { const tr = parseTrade(text); if(tr){ if(tr.sym) coin = tr.sym; body = {mode:'trade', side:tr.side, amount:tr.amount, text}; } else body = {mode:'ask', text}; }
+  body.sym = coin; body.context = context(); body.history = pastTalk();
+  busy = body.mode==='trade' ? `Put $${body.amount} on ${body.side==='up'?'Up':'Down'} (${coin})` : body.mode==='idea' ? `Find a trade (${coin})` : text;
+  local = []; renderChips(); renderStream(false);
+  const steps = [`Round 1: each agent studies the ${coin} market…`, 'Round 2: the agents are arguing it out…', 'Mirror is attacking the majority view…', 'Ghost of Kelly is checking the bet size…', 'The Chair is writing the verdict…'];
+  let k = 0; timer = setInterval(()=>{ k = Math.min(steps.length-1, k+1); const e = $c('cnStep'); if(e) e.textContent = steps[k]; }, 7000);
+  const ctrl = new AbortController(), to = setTimeout(()=>ctrl.abort(), 170000);
+  let res = null, err = null;
+  try{ const r = await fetch(API + '/council', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body), signal:ctrl.signal}); res = await r.json().catch(()=>null); if(!res || res.error) err = (res && res.error) || `The council could not meet (error ${r.status}).`; }
+  catch(e){ err = e.name==='AbortError' ? 'The debate took too long. Try again.' : 'Could not reach the council. Check your connection.'; }
+  clearTimeout(to); clearInterval(timer); const q = busy; busy = false;
+  if(err) local = [{html:`<div class="cnU">${esc(q)}</div><div class="cnDec no">${esc(err)}</div>`}];
+  else if(res.blocked) local = [{html: sessionHTML({...res, q}, false)}];
+  else { local = []; if(C){ C.sessions = [res, ...(C.sessions||[])].slice(0,12); if(res.proposal) C.proposals = [res.proposal, ...(C.proposals||[])]; } }
+  renderChips(); renderStream(true); pull();
+}
+async function place(id, btns){
+  btns.querySelectorAll('button').forEach(b=>b.disabled = true);
+  try{
+    const r = await fetch(API + '/council/place', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({id})}); const j = await r.json();
+    if(j.ok){ btns.innerHTML = `<span class="up" style="font-weight:600">✓ Placed at ${Math.round(j.filled*100)}¢ (paper money)</span>`; C = Object.assign(C||{}, j.council); renderAccount(); setTimeout(pull, 1500); }
+    else { btns.innerHTML = `<span class="dn">${esc(j.error||'Not placed.')}</span>`; }
+  }catch(e){ btns.querySelectorAll('button').forEach(b=>b.disabled = false); btns.insertAdjacentHTML('beforeend', '<span class="dn">Could not reach the server. Try again.</span>'); }
+}
+
+$c('cnCoins').onclick = e => { const b = e.target.closest('button'); if(!b || busy) return; coin = b.dataset.s; renderChips(); };
+$c('cnChips').onclick = e => { const b = e.target.closest('button'); if(b) send(b.textContent); };
+$c('cnForm').onsubmit = e => { e.preventDefault(); const i = $c('cnIn'); const v = i.value; i.value = ''; i.style.height = ''; send(v); };
+$c('cnIn').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $c('cnForm').requestSubmit(); } });
+$c('cnIn').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(120, e.target.scrollHeight)+'px'; });
+$c('cnStream').onclick = e => { const b = e.target.closest('button[data-act]'); if(!b) return; const box = b.closest('.cnBtns');
+  if(b.dataset.act==='place') place(box.dataset.p, box); else box.innerHTML = '<span class="mute">Cancelled. Nothing was placed.</span>'; };
+setInterval(()=>{ if(page.style.display!=='none') pull(); }, 20000);
+renderChips(); renderStream(false);
+window.COUNCIL = {onShow(){ if(typeof SYM!=='undefined' && COINS.includes(SYM) && !busy && !C) coin = SYM; renderChips(); pull(); }, send, parseTrade};
+if(location.hash==='#council' && window.BWShow) BWShow('council');
 })();
 </script>
 <script>
