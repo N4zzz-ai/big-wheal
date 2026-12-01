@@ -84,6 +84,7 @@ main{max-width:1200px;margin:0 auto;padding:20px}
 .stats4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:600px){.stats4{grid-template-columns:repeat(2,1fr)}}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tfSeg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-right:auto}.tfSeg button{border:0;background:var(--surface);color:var(--mute);font:600 12.5px Inter,system-ui,sans-serif;padding:5px 12px;cursor:pointer}.tfSeg button+button{border-left:1px solid var(--line)}.tfSeg button.on{background:var(--blue-bg);color:var(--blue)}
 .head h3{margin:0;font-size:16px;font-weight:600}
 .tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--s2);color:var(--mute)}
 .tag.u{background:var(--up-bg);color:var(--up)}.tag.d{background:var(--dn-bg);color:var(--dn)}
@@ -170,7 +171,7 @@ footer{color:var(--faint);font-size:12px;margin:22px 4px 10px;line-height:1.6}
   </div>
 
   <section class="card" style="margin-top:16px">
-    <div class="head"><h3>Price and order flow</h3><span class="mute" style="font-size:12.5px">1-minute candles · trend line turns green rising, red falling · volume: bought on top, sold below · gold line is the price to beat</span></div>
+    <div class="head"><h3>Price and order flow</h3><div class="tfSeg" id="tfSeg" role="group" aria-label="Candle size"><button type="button" data-tf="10000">10s</button><button type="button" data-tf="30000">30s</button><button type="button" data-tf="60000">1m</button></div><span class="mute" style="font-size:12.5px"><span id="tfLbl">1-minute</span> candles · trend line turns green rising, red falling · volume: bought on top, sold below · gold line is the price to beat</span></div>
     <canvas id="chart"></canvas>
   </section>
 
@@ -208,28 +209,40 @@ const dp = p => p>=1000?2 : p>=10?3 : p>=1?4 : 5;
 const money = (v, ref) => v==null ? '–' : '$'+fmt(v, dp(ref ?? v));
 const usd = v => v>=1e6 ? '$'+(v/1e6).toFixed(2)+'M' : v>=1e3 ? '$'+(v/1e3).toFixed(1)+'K' : '$'+Math.round(v);
 const etT = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const etS = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'});
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const minute = t => Math.floor(t/60000)*60000;
-const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+let TF = [10000,30000,60000].includes(+store.get('bw_tf', 60000)) ? +store.get('bw_tf', 60000) : 60000;
+function tfCandle(m){
+  if(TF===60000) return S.candles.get(m);
+  if(TF===10000) return S.fine.get(m);
+  let o = null, h = -Infinity, l = Infinity, c = null, bv = 0, sv = 0, bn = 0, sn = 0, live = false, any = false;
+  for(let k=0;k<TF;k+=10000){ const f = S.fine.get(m+k); if(!f) continue; any = true; bv += f.bv; sv += f.sv; bn += f.bn; sn += f.sn; if(f.live) live = true;
+    if(f.o!=null){ if(o==null) o = f.o; h = Math.max(h, f.h); l = Math.min(l, f.l); c = f.c; } }
+  return any ? {m, o, h, l, c, bv, sv, bn, sn, live} : null;
+}
+function setTF(v){ TF = v; store.set('bw_tf', v); document.querySelectorAll('#tfSeg button').forEach(b=>b.classList.toggle('on', +b.dataset.tf===v)); const l = document.getElementById('tfLbl'); if(l) l.textContent = v===10000 ? '10-second' : v===30000 ? '30-second' : '1-minute'; }
 
 let SYM = (new URLSearchParams(location.search).get('s') || 'BTC').toUpperCase(); if(!SYMS.includes(SYM)) SYM = 'BTC';
 
 /* ================= order flow ================= */
 let S;
 function resetState(){
-  S = {gen:(S?.gen||0)+1, trades:[], candles:new Map(), last:null, lastSrc:null, lastSrcT:0, venues:{}, book:null, fills:[], call:'WAIT', callSince:Date.now(), rec:store.get('bwflow_rec_'+SYM, []), lastAlert:{BUYERS:0,SELLERS:0}, sockets:[], openedM:minute(Date.now())};
+  S = {gen:(S?.gen||0)+1, trades:[], candles:new Map(), last:null, lastSrc:null, lastSrcT:0, venues:{}, book:null, fills:[], call:'WAIT', callSince:Date.now(), rec:store.get('bwflow_rec_'+SYM, []), lastAlert:{BUYERS:0,SELLERS:0}, sockets:[], openedM:minute(Date.now()), fine:new Map()};
 }
+function fineC(m){ let c = S.fine.get(m); if(!c){ c = {m, o:null,h:-Infinity,l:Infinity,c:null, bv:0, sv:0, bn:0, sn:0, live:true}; S.fine.set(m,c); if(S.fine.size > 400){ const cut = Date.now() - 3600000; for(const k of S.fine.keys()) if(k < cut) S.fine.delete(k); } } return c; }
 function candle(m){ let c = S.candles.get(m); if(!c){ c = {m, o:null,h:-Infinity,l:Infinity,c:null, bv:0, sv:0, bn:0, sn:0, live:true}; S.candles.set(m,c); } return c; }
 const PRICE_SRC = ['coinbase','kraken','okx','bybit','binanceus'];
 function onTrade(venue, t, p, q, side){
   const v = p*q, isB = side==='b';
   S.trades.push({t, usd:v, b:isB});
-  const c = candle(minute(t));
-  if(isB){ c.bv += v; c.bn++; } else { c.sv += v; c.sn++; }
+  const c = candle(minute(t)), f = fineC(Math.floor(t/10000)*10000);
+  if(isB){ c.bv += v; c.bn++; f.bv += v; f.bn++; } else { c.sv += v; c.sn++; f.sv += v; f.sn++; }
   if(S.lastSrc==null || PRICE_SRC.indexOf(venue) <= PRICE_SRC.indexOf(S.lastSrc) || Date.now()-S.lastSrcT > 5000){
     S.last = p; S.lastSrc = venue; S.lastSrcT = Date.now();
     if(c.o==null) c.o = p; c.h = Math.max(c.h,p); c.l = Math.min(c.l,p); c.c = p;
+    if(f.o==null) f.o = p; f.h = Math.max(f.h,p); f.l = Math.min(f.l,p); f.c = p;
   }
   if(v >= BIG[SYM]){ S.fills.unshift({t, venue, b:isB, usd:v, p}); if(S.fills.length>40) S.fills.length = 40; S.fillsDirty = true; }
   S.venues[venue] = Date.now();
@@ -286,6 +299,18 @@ async function seedHistory(){
       S.candles.set(m, {m, o:+k[3], h:+k[2], l:+k[1], c:+k[4], bv:vol*r, sv:vol*(1-r), bn:0, sn:0, live:false});
     }
     if(S.last==null && cb[0]) S.last = +cb[0][4];
+  }catch(e){}
+  seedFine(gen, s);
+}
+async function seedFine(gen, s){
+  try{
+    const ks = await fetch(`https://api.binance.us/api/v3/klines?symbol=${s}USDT&interval=1s&limit=1000`).then(r=>r.ok?r.json():[]);
+    if(gen!==S.gen || !Array.isArray(ks)) return;
+    const now10 = Math.floor(Date.now()/10000)*10000, agg = new Map();
+    for(const k of ks){ const m = Math.floor(k[0]/10000)*10000; if(m >= now10 || S.fine.has(m)) continue; let a = agg.get(m);
+      if(!a){ a = {m, o:+k[1], h:-Infinity, l:Infinity, c:+k[4], bv:0, sv:0, bn:0, sn:0, live:false}; agg.set(m, a); }
+      a.h = Math.max(a.h, +k[2]); a.l = Math.min(a.l, +k[3]); a.c = +k[4]; const qv = +k[7], tb = +k[10]; a.bv += tb; a.sv += Math.max(0, qv-tb); }
+    for(const [m,a] of agg) if(!S.fine.has(m)) S.fine.set(m, a);
   }catch(e){}
 }
 
@@ -395,8 +420,8 @@ const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
 const W = r.width, H = r.height, GR = '#7fd88a', RD = '#e5636f', GRID = '#1d2025', LBL = '#9aa0a6';
 g.fillStyle = '#0a0b0d'; g.fillRect(0,0,W,H);
 const R = 84, L = 0, top = 14, vh = Math.round(H*0.13), ph = H - vh - 26, vt = H - vh - 2;
-const nowM = minute(Date.now()), N = Math.max(24, Math.min(60, Math.floor((W-R)/19)));
-const cs = []; for(let i=N-1;i>=0;i--){ const c = S.candles.get(nowM - i*60000); cs.push(c && c.o!=null ? c : {m:nowM-i*60000, empty:true, bv:c?.bv||0, sv:c?.sv||0}); }
+const nowM = Math.floor(Date.now()/TF)*TF, N = Math.max(24, Math.min(60, Math.floor((W-R)/19)));
+const cs = []; for(let i=N-1;i>=0;i--){ const c = tfCandle(nowM - i*TF); cs.push(c && c.o!=null ? c : {m:nowM-i*TF, empty:true, bv:c?.bv||0, sv:c?.sv||0}); }
 const real = cs.filter(c=>!c.empty);
 g.font = '13px "Roboto Mono", ui-monospace, monospace';
 if(!real.length){ g.fillStyle = LBL; g.fillText('Waiting for trades…', 16, 30); return; }
@@ -409,7 +434,7 @@ const d = dp(hi), plain = v => fmt(v, d);
 // grid
 g.lineWidth = 1; g.strokeStyle = GRID;
 for(let k=0;k<=7;k++){ const y = Math.round(top + k*(ph-top)/7)+0.5; g.beginPath(); g.moveTo(0,y); g.lineTo(W-R,y); g.stroke(); g.fillStyle = LBL; g.textAlign = 'left'; g.fillText(plain(hi-(hi-lo)*k/7), W-R+10, y+5); }
-cs.forEach((c,i)=>{ if(c.m % 300000 === 0){ const x = Math.round(L+i*cw)+0.5; g.strokeStyle = GRID; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } });
+cs.forEach((c,i)=>{ if(c.m % (TF===10000 ? 60000 : 300000) === 0){ const x = Math.round(L+i*cw)+0.5; g.strokeStyle = GRID; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } });
 // trend line (4-minute EMA of closes) with a glow that fades downward
 const k = 2/(4+1); let e = null; const pts = [];
 cs.forEach((c,i)=>{ if(c.empty) return; e = e==null ? c.c : c.c*k + e*(1-k); pts.push([X(i), Y(e), i]); });
@@ -447,12 +472,14 @@ cs.forEach((c,i)=>{ const x = X(i), bw = Math.max(3, cw*0.62), vmax = c.live===f
 const tip = $('tip');
 if(hoverX!=null){ const i = Math.floor((hoverX-L)/cw), c = cs[i];
   if(c && (c.bv||c.sv||!c.empty)){ g.strokeStyle = '#5f6368'; g.setLineDash([3,3]); g.beginPath(); g.moveTo(X(i), 0); g.lineTo(X(i), H); g.stroke(); g.setLineDash([]);
-    tip.innerHTML = `<b>${etT.format(new Date(c.m))}</b>${c.live===false?' · earlier, split estimated':''}<br>${c.empty?'':`open ${money(c.o)} · close ${money(c.c)}<br>`}<span class="up">bought ${usd(c.bv)}${c.live?` (${c.bn} trades)`:''}</span><br><span class="dn">sold ${usd(c.sv)}${c.live?` (${c.sn} trades)`:''}</span>`;
+    tip.innerHTML = `<b>${(TF<60000 ? etS : etT).format(new Date(c.m))}</b>${c.live===false?' · earlier, split estimated':''}<br>${c.empty?'':`open ${money(c.o)} · close ${money(c.c)}<br>`}<span class="up">bought ${usd(c.bv)}${c.live?` (${c.bn} trades)`:''}</span><br><span class="dn">sold ${usd(c.sv)}${c.live?` (${c.sn} trades)`:''}</span>`;
     tip.style.display = 'block'; } else tip.style.display = 'none'; }
 else tip.style.display = 'none';
 }
 cv.addEventListener('mousemove', e=>{ const r = cv.getBoundingClientRect(); hoverX = e.clientX - r.left; const t = $('tip'); t.style.left = (e.clientX+14)+'px'; t.style.top = (e.clientY+14)+'px'; });
 cv.addEventListener('mouseleave', ()=>{ hoverX = null; });
+document.getElementById('tfSeg').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b){ setTF(+b.dataset.tf); drawChart(); } });
+setTF(TF);
 
 /* ================= Polymarket 15-minute market ================= */
 const MK = {sym:null, ts:0, end:0, ids:[], title:'', slug:'', book:{}, ltp:{}, ptb:null, exact:false, cl:null, gen:0, ws:[], series:[]};
