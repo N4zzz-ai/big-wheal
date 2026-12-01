@@ -303,13 +303,20 @@ async function seedHistory(){
   seedFine(gen, s);
 }
 async function seedFine(gen, s){
+  const KR = {BTC:'XBTUSD', ETH:'ETHUSD', SOL:'SOLUSD', XRP:'XRPUSD', DOGE:'XDGUSD', LINK:'LINKUSD'};
+  if(!KR[s]) return;
   try{
-    const ks = await fetch(`https://api.binance.us/api/v3/klines?symbol=${s}USDT&interval=1s&limit=1000`).then(r=>r.ok?r.json():[]);
-    if(gen!==S.gen || !Array.isArray(ks)) return;
+    let since = Math.floor(Date.now()/1000) - 1800, rows = [];
+    for(let n=0; n<6; n++){
+      const j = await fetch(`https://api.kraken.com/0/public/Trades?pair=${KR[s]}&since=${since}`).then(r=>r.json());
+      const key = j && j.result && Object.keys(j.result).find(k=>k!=='last'), got = key ? j.result[key] : null;
+      if(gen!==S.gen || !Array.isArray(got)) return;
+      rows = rows.concat(got); if(got.length < 1000 || !j.result.last) break; since = j.result.last;
+    }
     const now10 = Math.floor(Date.now()/10000)*10000, agg = new Map();
-    for(const k of ks){ const m = Math.floor(k[0]/10000)*10000; if(m >= now10 || S.fine.has(m)) continue; let a = agg.get(m);
-      if(!a){ a = {m, o:+k[1], h:-Infinity, l:Infinity, c:+k[4], bv:0, sv:0, bn:0, sn:0, live:false}; agg.set(m, a); }
-      a.h = Math.max(a.h, +k[2]); a.l = Math.min(a.l, +k[3]); a.c = +k[4]; const qv = +k[7], tb = +k[10]; a.bv += tb; a.sv += Math.max(0, qv-tb); }
+    for(const r of rows){ const t = r[2]*1000, m = Math.floor(t/10000)*10000, p = +r[0], v = p*(+r[1]); if(m >= now10 || S.fine.has(m)) continue; let a = agg.get(m);
+      if(!a){ a = {m, o:p, h:p, l:p, c:p, bv:0, sv:0, bn:0, sn:0, live:false}; agg.set(m, a); }
+      a.h = Math.max(a.h, p); a.l = Math.min(a.l, p); a.c = p; if(r[3]==='b') a.bv += v; else a.sv += v; }
     for(const [m,a] of agg) if(!S.fine.has(m)) S.fine.set(m, a);
   }catch(e){}
 }
